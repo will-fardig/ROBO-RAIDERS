@@ -180,6 +180,8 @@ public class Spaceman : MonoBehaviour
     private wallbuy_script currentWallBuy;
     //Check if the player is in range of a mystery box
     private Mysterybox_script currentMysteryBox;
+    //Check if the player is in range of a door
+    private Door_Purchase_Script currentDoorBuy;
     private void Awake()
     {
         Application.targetFrameRate = -1;
@@ -856,7 +858,7 @@ public class Spaceman : MonoBehaviour
             currentWallBuy = null;
         }
     }
-
+    //REGISTER MYSTERY BOX LOCATION
     public void RegisterMysteryBox(Mysterybox_script mysterybox)
     {
         currentMysteryBox = mysterybox;
@@ -869,6 +871,20 @@ public class Spaceman : MonoBehaviour
             currentMysteryBox = null;
         }
     }
+    //REGISTER DOORS:
+
+    public void RegisterDoor(Door_Purchase_Script door_purchase_script)
+    {
+        currentDoorBuy = door_purchase_script;
+    }
+
+    public void UnregisterDoor(Door_Purchase_Script door_purchase_script)
+    {
+        if (currentDoorBuy == door_purchase_script)
+        {
+            currentDoorBuy = null;
+        }
+    }
 
     // Called automatically when you hit your Interact input
     public void OnInteract(InputValue value)
@@ -879,13 +895,19 @@ public class Spaceman : MonoBehaviour
             {
                 TryBuyPerk(currentSoda,currentSoda.perkName,currentSoda.perkID,currentSoda.sodaCost); // Example perk name and cost
             }
-            else if (currentWallBuy != null)
+            if (currentWallBuy != null)
             {
                 currentWallBuy.Interact();
             }
-            else if (currentMysteryBox != null)
+            if (currentMysteryBox != null)
             {
                 currentMysteryBox.Interact();
+            }
+            if (currentDoorBuy != null)
+            {
+                currentDoorBuy.Interact();
+                //update scrapUI
+                scrapUI.UpdateScrap(scrap);
             }
             else
             {
