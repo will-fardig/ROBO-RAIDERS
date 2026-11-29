@@ -22,8 +22,11 @@ public class Spaceman : MonoBehaviour
     [SerializeField] private float knockbackDuration = 0.15f;
 
     [Header("Health & Survival")]
-    [SerializeField] public int maxLives = 25;
-    [SerializeField] public int lives = 20;
+    [SerializeField] public int maxLives;
+    [SerializeField] public int lives;
+    [SerializeField] public int regen_amount;
+    [SerializeField] public float regen_time_delay = 0.1f;       // Time in seconds between shots (lower = faster)
+    [SerializeField] public float nextRegenTime = 0f;
     public int Lives { get => lives; private set => lives = value; }
     public int MaxLives => maxLives;
 
@@ -210,6 +213,8 @@ public class Spaceman : MonoBehaviour
             mapBounds = CamFollow.GetTilemapWorldBounds(boundsTilemap);
             hasBounds = true;
         }
+        //next regen time
+        nextRegenTime = Time.time+regen_time_delay;
         scrapUI?.UpdateScrap(scrap);
         InitializeWeapons();
     }
@@ -253,6 +258,17 @@ public class Spaceman : MonoBehaviour
 
     private void Update()
     {
+        if (Time.time > nextRegenTime && Lives < maxLives)//regen
+        {
+            lives += regen_amount;
+            if (lives >= maxLives)
+            {
+                lives = maxLives;
+            }
+            nextRegenTime = Time.time + regen_time_delay;
+            Debug.Log("Regenerating health");
+
+        }
         if (!autoMode)
         {
             // Just switched back to manual: stop the leftover auto movement
@@ -284,6 +300,7 @@ public class Spaceman : MonoBehaviour
         {
             autoAimDirection = moveInput.normalized;
         }
+        //update fire rate
         if (Time.time >= nextFireTime)
         {
             AutoShoot();

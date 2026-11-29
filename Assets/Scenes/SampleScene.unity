@@ -151734,8 +151734,11 @@ MonoBehaviour:
   deceleration: 100
   turnBoost: 1.5
   knockbackDuration: 0.15
-  maxLives: 25
+  maxLives: 20
   lives: 20
+  regen_amount: 1
+  regen_time_delay: 5
+  nextRegenTime: 0
   flashDuration: 0.5
   knockbackForce: 6
   bulletPrefab: {fileID: 7243509196987217058, guid: 94bb299287c33ac4490f7826a0c1f77d, type: 3}

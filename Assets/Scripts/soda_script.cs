@@ -39,9 +39,10 @@ public class soda_script : MonoBehaviour
     public void ApplyEffect(Spaceman spaceman)
     {
         if (perkID == 1) 
-        { 
-        spaceman.lives = spaceman.maxLives; // Fill health to the new max
-        Debug.Log("Reach for PowerPop Tonight! Max lives increased.");
+        {
+            spaceman.maxLives = 25;
+            spaceman.lives = spaceman.maxLives; // Fill health to the new max
+            Debug.Log("Reach for PowerPop Tonight! Max lives increased.");
         }
         else if (perkID==2)
         {
