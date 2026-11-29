@@ -182,6 +182,8 @@ public class Spaceman : MonoBehaviour
     private Mysterybox_script currentMysteryBox;
     //Check if the player is in range of a door
     private Door_Purchase_Script currentDoorBuy;
+    //Check for Power Switch
+    private PowerSwitch_Script currentPowerSwitch;
     private void Awake()
     {
         Application.targetFrameRate = -1;
@@ -872,7 +874,6 @@ public class Spaceman : MonoBehaviour
         }
     }
     //REGISTER DOORS:
-
     public void RegisterDoor(Door_Purchase_Script door_purchase_script)
     {
         currentDoorBuy = door_purchase_script;
@@ -883,6 +884,20 @@ public class Spaceman : MonoBehaviour
         if (currentDoorBuy == door_purchase_script)
         {
             currentDoorBuy = null;
+        }
+    }
+
+    //REGISTER Power Switch:
+    public void RegisterPowerSwitch(PowerSwitch_Script powerswitch_script)
+    {
+        currentPowerSwitch = powerswitch_script;
+    }
+
+    public void UnregisterPowerSwitch(PowerSwitch_Script powerswitch_script)
+    {
+        if (currentPowerSwitch == powerswitch_script)
+        {
+            currentPowerSwitch = null;
         }
     }
 
@@ -908,6 +923,11 @@ public class Spaceman : MonoBehaviour
                 currentDoorBuy.Interact();
                 //update scrapUI
                 scrapUI.UpdateScrap(scrap);
+            }
+            if(currentPowerSwitch != null)
+            {
+                currentPowerSwitch.TurnOnPower();
+
             }
             else
             {

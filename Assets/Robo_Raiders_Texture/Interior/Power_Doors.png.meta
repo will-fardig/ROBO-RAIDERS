@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8ee44fcdd21c722458ca118f13d16c7b
+guid: e7dc0d6e0dea6684f8b18943e67fb671
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2168828976366519335
-    second: barrier_texture_0
+      213: -3908640360544652753
+    second: Power_Doors_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -37,7 +37,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 0
+    filterMode: 1
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: barrier_texture_0
+      name: Power_Doors_0
       rect:
         serializedVersion: 2
         x: 0
-        y: 9
-        width: 32
-        height: 15
+        y: 4
+        width: 16
+        height: 8
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9db79157985c6e1e0800000000000000
-      internalID: -2168828976366519335
+      spriteID: f223bfa0d48b1c9c0800000000000000
+      internalID: -3908640360544652753
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      barrier_texture_0: -2168828976366519335
+      Power_Doors_0: -3908640360544652753
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
