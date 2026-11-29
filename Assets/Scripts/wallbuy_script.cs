@@ -132,7 +132,7 @@ public class wallbuy_script : MonoBehaviour
         {
             for (int i = 0; i < maxWeapons; i++)
             {
-                if ((int)spaceman.weapon_ids[i] != spaceman.prime_wpn_id)
+                if ((int)spaceman.weapon_ids[i] == spaceman.prime_wpn_id)
                 {
                     targetSlot = i;
                     break;

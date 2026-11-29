@@ -178,6 +178,8 @@ public class Spaceman : MonoBehaviour
     private soda_script currentSoda;
     //Check if the player is in range of a wall buy LOCATION
     private wallbuy_script currentWallBuy;
+    //Check if the player is in range of a mystery box
+    private Mysterybox_script currentMysteryBox;
     private void Awake()
     {
         Application.targetFrameRate = -1;
@@ -855,6 +857,19 @@ public class Spaceman : MonoBehaviour
         }
     }
 
+    public void RegisterMysteryBox(Mysterybox_script mysterybox)
+    {
+        currentMysteryBox = mysterybox;
+    }
+
+    public void UnregisterMysteryBox(Mysterybox_script mysterybox)
+    {
+        if (currentMysteryBox == mysterybox)
+        {
+            currentMysteryBox = null;
+        }
+    }
+
     // Called automatically when you hit your Interact input
     public void OnInteract(InputValue value)
     {
@@ -867,6 +882,10 @@ public class Spaceman : MonoBehaviour
             else if (currentWallBuy != null)
             {
                 currentWallBuy.Interact();
+            }
+            else if (currentMysteryBox != null)
+            {
+                currentMysteryBox.Interact();
             }
             else
             {
@@ -959,6 +978,30 @@ public class Spaceman : MonoBehaviour
         Debug.Log("STEP 2: ApplyWeapon finished");
 
         Debug.Log($"Wall buy successful! Scrap left: {scrap}");
+    }
+
+    //BUY MYSTERY BOX
+    public void TryBuyMysteryBox(Mysterybox_script mysterybox, int cost, int weaponId)
+    {
+        // Check if player has enough scrap
+        if (scrap < cost)
+        {
+            Debug.Log($"Not enough scrap! Need {cost}, but you have {scrap}.");
+            return;
+        }
+
+        // Purchase.
+        scrap -= cost;
+
+        if (scrapUI != null)
+            scrapUI.UpdateScrap(scrap);
+
+        Debug.Log("Mystery Box purchased! Starting weapon roll.");
+
+        // Start the Mystery Box weapon roll
+        mysterybox.UseMysteryBox(this);
+
+        Debug.Log($"Mystery Box purchase successful! Scrap left: {scrap}");
     }
 
     // Call this from Mule Kick's ApplyEffect when purchased
