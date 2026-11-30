@@ -7,6 +7,7 @@ public class soda_script : MonoBehaviour
     [SerializeField] public string perkName = "PowerPop"; // Name of the perk
     [SerializeField] public int perkID = 1; // Unique ID for the perk
     [SerializeField] public int sodaCost = 1500; // Cost of the PowerPop perk
+    [SerializeField] public bool needsPower;
     Mod_Weapon_Script modWeaponScript = new Mod_Weapon_Script(); // Create an instance of Mod_Weapon_Script
     private void OnTriggerEnter2D(Collider2D collision)
     {
@@ -44,7 +45,7 @@ public class soda_script : MonoBehaviour
             spaceman.lives = spaceman.maxLives; // Fill health to the new max
             Debug.Log("Reach for PowerPop Tonight! Max lives increased.");
         }
-        else if (perkID==2)
+        if (perkID==2)
         {
             spaceman.prime_fireRate = spaceman.prime_fireRate / 2;
             spaceman.wp1_fireRate = spaceman.wp1_fireRate / 2;
@@ -54,15 +55,32 @@ public class soda_script : MonoBehaviour
             spaceman.wp1_pellets = spaceman.wp1_pellets * 2;
             spaceman.wp2_pellets = spaceman.wp2_pellets * 2;
             spaceman.wp3_pellets = spaceman.wp3_pellets * 2;
+            Debug.Log("Double Trouble Tonic - enjoy the extra fire rate");
         }
-        else if (perkID == 3)
+        if (perkID == 3)
         {
             spaceman.prime_wpn_reloadTime = spaceman.prime_wpn_reloadTime / 2;
             spaceman.wp1_reloadTime = spaceman.wp1_reloadTime / 2;
             spaceman.wp2_reloadTime = spaceman.wp2_reloadTime / 2;
             spaceman.wp3_reloadTime = spaceman.wp3_reloadTime / 2;
+            Debug.Log("Fizzy Fastness - reload faster!");
         }
-        else if (perkID == 5)
+        if (perkID == 4)
+        {
+            if (spaceman.comeback_cola_count < spaceman.comeback_cola_max_count)
+            {
+                spaceman.has_comeback_cola = true;
+                spaceman.comeback_cola_count += 1;
+                spaceman.regen_time_delay /= 2;
+                Debug.Log("Enjoy you second chance at life with Comeback Cola!");
+            }
+            else
+            {
+                Debug.Log("Can only buy comeback cola 3 times");
+                spaceman.scrap += 500;
+            }
+        }
+        if (perkID == 5)
         {
             if (spaceman.prime_wpn_id != -1 && spaceman.wpn_prime_upgraded==false)
             {

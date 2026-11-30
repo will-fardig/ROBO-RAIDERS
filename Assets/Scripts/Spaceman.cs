@@ -66,6 +66,9 @@ public class Spaceman : MonoBehaviour
     [SerializeField] public int perk_count = 0;
     [SerializeField] public int max_perk_count = 4;
     [SerializeField] public Dictionary<int, string> PERKS_ORDER = new Dictionary<int, string>();
+    [SerializeField] public int comeback_cola_count;
+    [SerializeField] public int comeback_cola_max_count;
+    [SerializeField] public bool has_comeback_cola;
     public int Scrap => scrap;
     //weapon stats
     [Header("Primary Weapon Stats")]
@@ -800,9 +803,18 @@ public class Spaceman : MonoBehaviour
         if (hitCoroutine != null) StopCoroutine(hitCoroutine);
         hitCoroutine = StartCoroutine(HurtSequenceRoutine(attackerPosition));
 
-        if (lives <= 0)
+        if (lives <= 0 && has_comeback_cola==false)
         {
             GameOver();
+        }
+        if (lives <= 0 && has_comeback_cola == true) //quick revive effect
+        {
+            PERKS_ORDER.Clear();
+            perk_count = 0;
+            has_comeback_cola = false;
+            regen_time_delay = 5f;
+            Lives = 20;
+            maxLives = 20;
         }
     }
 
@@ -976,7 +988,7 @@ public class Spaceman : MonoBehaviour
             return;
         }
         // 5. Register the perk in tracking structures
-        if (perkID != 5) //unless it is pack a punch, it will not be added to the perks order dictionary
+        if (perkID != 5 || perkID !=4) //unless it is pack a punch, it will be added to the perks order dictionary
         {
             // 4. Successful purchase! Deduct scrap and update UI
             scrap -= cost;
@@ -985,13 +997,10 @@ public class Spaceman : MonoBehaviour
             perk_count++;
             // 6. Tell the machine to apply its unique perk effect to the player
         }
-
         // 6. Tell the machine to apply its unique perk effect to the player
         perkMachine.ApplyEffect(this);
-        if (perkID != 5)
-        {
-            Debug.Log($"Successfully purchased {perkName}! Total Perks: {perk_count} | Scrap left: {scrap}");
-        }
+        Debug.Log($"Successfully purchased {perkName}! Total Perks: {perk_count} | Scrap left: {scrap}");
+
     }
     //try to buy a wall weapon
     // --- WALL-BUY PURCHASE SYSTEM (2-Weapon Max) ---
