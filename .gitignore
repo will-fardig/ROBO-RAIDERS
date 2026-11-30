@@ -13,3 +13,9 @@ ProjectSettings/*
 !Assets/**
 !Packages/**
 !ProjectSettings/**
+
+!ML_Agents_Python_Stuff/
+!ML_Agents_Python_Stuff/**
+
+ML_Agents_Python_Stuff/results/
+ML_Agents_Python_Stuff/mlagents-env/

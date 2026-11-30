@@ -1,5 +1,7 @@
+using System;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 // Zombies-style rounds: break -> spawn the round -> clear it -> break -> ...
 public class WaveManager : MonoBehaviour
@@ -9,12 +11,18 @@ public class WaveManager : MonoBehaviour
     [Header("Setup")]
     [SerializeField] private WaveConfig config;
     [SerializeField] private EnemySpawnDirector director;
+    [SerializeField] private SpawnDirectorAgent spawnAgent;
 
     [Header("Start")]
     [SerializeField] private float firstIntermission = 3f;
-    [Tooltip("Treat the runners already placed in the scene as wave 1.")]
+    [Tooltip("Treat the runners already placed in the scene as wave 1. TrainingManager turns this off.")]
     [SerializeField] private bool adoptSceneEnemiesAsWave1 = true;
     [SerializeField] private bool enemiesHuntPlayer = true;
+
+    [Header("Safety")]
+    [Tooltip("A wave that runs longer than this (seconds) is ended and its leftover enemies removed, " +
+             "so an enemy stuck behind a wall can't freeze the game. 0 = no limit.")]
+    [SerializeField] private float maxWaveSeconds = 180f;
 
     [Header("Live (read only)")]
     [SerializeField] private State state = State.Idle;
@@ -23,13 +31,27 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private int aliveCount = 0;
     [SerializeField] private WaveParams currentParams;
 
+    // --- Events (GameStats, TrainingManager and later the RL agents listen to these) ---
+    public event Action<int, WaveParams> WaveStarted;   // wave number, its settings
+    public event Action<int, bool> WaveEnded;           // wave number, true if it timed out
+
     public State CurrentState => state;
     public int CurrentWave => currentWave;
     public int EnemiesRemaining => leftToSpawn + alive.Count;
+    public int LeftToSpawn => leftToSpawn;
+    public int AliveCount => alive.Count;
+    public WaveParams CurrentParams => currentParams;
     public float IntermissionTimeLeft => state == State.Intermission ? Mathf.Max(0f, timer) : 0f;
+    public float WaveElapsed => (state == State.Spawning || state == State.Clearing) ? Time.time - waveStartTime : 0f;
+
+    // Training settings (set by TrainingManager)
+    public bool AdoptSceneEnemiesAsWave1 { get => adoptSceneEnemiesAsWave1; set => adoptSceneEnemiesAsWave1 = value; }
+    // >= 0: use this break length instead of the config's (short breaks = faster training)
+    public float IntermissionOverride { get; set; } = -1f;
 
     private readonly HashSet<GameObject> alive = new HashSet<GameObject>();
     private float timer;
+    private float waveStartTime;
 
     private void Awake()
     {
@@ -58,7 +80,7 @@ public class WaveManager : MonoBehaviour
         }
 
         if (adoptSceneEnemiesAsWave1 && AdoptSceneEnemies()) return;
-        BeginIntermission(firstIntermission);
+        BeginIntermission(BreakLength(firstIntermission));
     }
 
     private void Update()
@@ -74,23 +96,27 @@ public class WaveManager : MonoBehaviour
                 break;
 
             case State.Spawning:
+                if (WaveTimedOut()) { TimeOutWave(); break; }
                 timer -= Time.deltaTime;
                 if (timer <= 0f) timer = TrySpawnGroup() ? currentParams.spawnInterval : 0.25f;
                 if (leftToSpawn <= 0) state = State.Clearing;
                 break;
 
             case State.Clearing:
-                if (alive.Count == 0) EndWave();
+                if (WaveTimedOut()) { TimeOutWave(); break; }
+                if (alive.Count == 0) EndWave(false);
                 break;
         }
     }
 
     // --- Round flow ---
+    private float BreakLength(float normal) => IntermissionOverride >= 0f ? IntermissionOverride : normal;
+
     private void BeginIntermission(float seconds)
     {
         state = State.Intermission;
         timer = seconds;
-        Debug.Log($"[Waves] Break: {seconds:0.#}s until wave {currentWave + 1}");
+        GameLog.Log($"[Waves] Break: {seconds:0.#}s until wave {currentWave + 1}");
     }
 
     private void StartWave(int wave)
@@ -99,16 +125,51 @@ public class WaveManager : MonoBehaviour
         currentParams = config.Evaluate(wave);
         leftToSpawn = currentParams.enemyCount;
         timer = 0f;  // first group right away
+        waveStartTime = Time.time;
         state = State.Spawning;
-        Debug.Log($"[Waves] START {currentParams}");
+        GameLog.Log($"[Waves] START {currentParams}");
+        WaveStarted?.Invoke(currentWave, currentParams);   // last, after the state is set
     }
 
-    private void EndWave()
+    private void EndWave(bool timedOut)
     {
-        Debug.Log($"[Waves] Wave {currentWave} CLEARED");
-        BeginIntermission(currentParams.intermission);
+        GameLog.Log(timedOut ? $"[Waves] Wave {currentWave} TIMED OUT" : $"[Waves] Wave {currentWave} CLEARED");
+        int finished = currentWave;
+        BeginIntermission(BreakLength(currentParams != null ? currentParams.intermission : firstIntermission));
+        WaveEnded?.Invoke(finished, timedOut);   
     }
 
+    private bool WaveTimedOut() => maxWaveSeconds > 0f && Time.time - waveStartTime > maxWaveSeconds;
+
+    private void TimeOutWave()
+    {
+        foreach (GameObject e in alive)
+        {
+            if (e != null) Destroy(e);
+        }
+        alive.Clear();
+        if (director != null) director.ClearEnemies();
+        leftToSpawn = 0;
+        EndWave(true);
+    }
+
+    // Reset for AI training
+    public void ResetWaves()
+    {
+        alive.Clear();
+        aliveCount = 0;
+        currentWave = 0;
+        leftToSpawn = 0;
+        currentParams = null;
+        BeginIntermission(BreakLength(firstIntermission));
+    }
+
+
+    public void ReportAgentSpawn(int spawned)
+    {
+        leftToSpawn -= spawned;
+    }
+    
     // --- Spawning ---
     private bool TrySpawnGroup()
     {
@@ -116,7 +177,11 @@ public class WaveManager : MonoBehaviour
 
         int room = currentParams.maxAlive - alive.Count;
         if (room <= 0) return false;
-
+        if (spawnAgent != null && spawnAgent.isActiveAndEnabled)
+        {
+            int maxCount = Mathf.Min(leftToSpawn, room, director.MaxGroupSize);
+            if (spawnAgent.RequestSpawn(maxCount)) return true;
+        }
         int size = Random.Range(currentParams.groupSizeMin, currentParams.groupSizeMax + 1);
         size = Mathf.Min(size, leftToSpawn, room);
 
@@ -166,8 +231,10 @@ public class WaveManager : MonoBehaviour
         currentParams.enemyCount = placed.Length;
         foreach (EnemyHealth e in placed) OnEnemySpawned(e.gameObject);
 
+        waveStartTime = Time.time;
         state = State.Clearing;
-        Debug.Log($"[Waves] START wave 1 with {placed.Length} hand-placed runners");
+        GameLog.Log($"[Waves] START wave 1 with {placed.Length} hand-placed runners");
+        WaveStarted?.Invoke(currentWave, currentParams);
         return true;
     }
 }

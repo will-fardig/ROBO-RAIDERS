@@ -13,7 +13,7 @@ public class power_pop_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.RegisterPerks(this);
-                Debug.Log("In range of PowerPop! Press interact.");
+                GameLog.Log("In range of PowerPop! Press interact.");
             }
         }
     }
@@ -26,7 +26,7 @@ public class power_pop_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.UnregisterPerks(this);
-                Debug.Log("Left PowerPop range.");
+                GameLog.Log("Left PowerPop range.");
             }
         }
     }
@@ -36,6 +36,6 @@ public class power_pop_script : MonoBehaviour
     public void ApplyEffect(Spaceman spaceman)
     {
         spaceman.lives = spaceman.maxLives; // Fill health to the new max
-        Debug.Log("Reach for PowerPop Tonight! Max lives increased.");
+        GameLog.Log("Reach for PowerPop Tonight! Max lives increased.");
     }
 }

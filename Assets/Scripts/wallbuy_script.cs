@@ -31,7 +31,7 @@ public class wallbuy_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.RegisterWallBuy(this);
-                Debug.Log($"In range of {weaponName}! Press interact to buy for {wall_buy_cost} Scrap.");
+                GameLog.Log($"In range of {weaponName}! Press interact to buy for {wall_buy_cost} Scrap.");
             }
         }
     }
@@ -44,7 +44,7 @@ public class wallbuy_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.UnregisterWallBuy(this);
-                Debug.Log($"Left {weaponName} range.");
+                GameLog.Log($"Left {weaponName} range.");
             }
         }
     }
@@ -61,10 +61,10 @@ public class wallbuy_script : MonoBehaviour
 
     public void ApplyWeapon(Spaceman spaceman)
     {
-        Debug.Log($"Buying Weapon ID: {wpn_buy_id}");
-        Debug.Log($"Weapon 1: {spaceman.weapon_ids[0]}");
-        Debug.Log($"Weapon 2: {spaceman.weapon_ids[1]}");
-        Debug.Log($"Maximum Weapons: {spaceman.GetMaxWeapons()}");
+        GameLog.Log($"Buying Weapon ID: {wpn_buy_id}");
+        GameLog.Log($"Weapon 1: {spaceman.weapon_ids[0]}");
+        GameLog.Log($"Weapon 2: {spaceman.weapon_ids[1]}");
+        GameLog.Log($"Maximum Weapons: {spaceman.GetMaxWeapons()}");
         int maxWeapons = spaceman.GetMaxWeapons();
 
         // 1. Check if player already owns this weapon.
@@ -105,7 +105,7 @@ public class wallbuy_script : MonoBehaviour
                 spaceman.prime_wpn_reserve = wpn_buy_reserve_max;
             }
 
-            Debug.Log($"Ammo refilled for {weaponName}!");
+            GameLog.Log($"Ammo refilled for {weaponName}!");
             return;
         }
 
@@ -207,9 +207,9 @@ public class wallbuy_script : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"Purchased {weaponName} in slot {targetSlot + 1}!");
-        Debug.Log($"Inventory: {string.Join(", ", spaceman.weapon_ids.ToArray())}");
-        Debug.Log($"Active weapon: {spaceman.prime_wpn_id}");
+        GameLog.Log($"Purchased {weaponName} in slot {targetSlot + 1}!");
+        GameLog.Log($"Inventory: {string.Join(", ", spaceman.weapon_ids.ToArray())}");
+        GameLog.Log($"Active weapon: {spaceman.prime_wpn_id}");
 
         // Switch to it right away so the purchase is felt immediately
         spaceman.EquipWeapon(wpn_buy_id);

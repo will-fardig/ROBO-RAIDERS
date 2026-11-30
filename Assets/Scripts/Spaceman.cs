@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.Rendering;
@@ -29,6 +30,21 @@ public class Spaceman : MonoBehaviour
 
     public int ItemsCount { get; set; } = 0;
 
+    [Header("Death")]
+    [Tooltip("On: reload the scene at 0 HP (normal play). Off: just fire Died and wait for ResetPlayer() (used for training).")]
+    public bool reloadSceneOnDeath = true;
+
+    // Anything that wants to know about the player's health listens to these
+    // (GameStats for rewards, TrainingManager for ending episodes).
+    public event Action<int, Vector3> Damaged;   // HP actually lost, attacker position
+    public event Action Died;
+    public bool IsDead => isDead;
+    private bool isDead = false;
+
+    [Tooltip("An enemy that stays touching the player hurts him again every this many seconds.")]
+    [SerializeField] private float contactDamageInterval = 0.75f;
+    private readonly Dictionary<GameObject, float> lastContactHit = new Dictionary<GameObject, float>();
+
     [Header("Hurt & Knockback Visuals")]
     [SerializeField] private float flashDuration = 0.5f;
     [SerializeField] private float knockbackForce = 6.0f;
@@ -54,7 +70,7 @@ public class Spaceman : MonoBehaviour
     [SerializeField] public int point_multiplier = 1;
 
     //PERK-A-COLAS
-    /*Double Trouble Tonic = Double tap 
+    /*Double Trouble Tonic = Double tap
     Power pop = Juggernog
     Comeback Cola = Quick Revive
     Fizzy Fastness = Speed Cola*/
@@ -66,7 +82,7 @@ public class Spaceman : MonoBehaviour
     public int Scrap => scrap;
     //weapon stats
     [Header("Primary Weapon Stats")]
-    //weapons order 
+    //weapons order
     [SerializeField] public ArrayList weapon_ids = new ArrayList();
     [SerializeField] public Dictionary<int, bool> WPNS_ORDER = new Dictionary<int, bool>();
     //wpn_id
@@ -158,6 +174,20 @@ public class Spaceman : MonoBehaviour
     [Tooltip("Steers away from the map edges so it doesn't get stuck in corners.")]
     [SerializeField] private float edgeMargin = 1.5f;
     [SerializeField] private float scanInterval = 0.2f;
+
+    [Header("Auto Mode Skill (randomized by TrainingManager)")]
+    [Tooltip("Multiplies maxSpeed while in auto mode. Below 1 = slower bot.")]
+    [SerializeField] private float botSpeedScale = 1f;
+    [Tooltip("Random aim wobble in degrees, each way. 0 = perfect aim.")]
+    [SerializeField] private float botAimError = 0f;
+
+    [Header("Auto Mode Movement")]
+    [Tooltip("How far ahead the bot looks for walls before running that way.")]
+    [SerializeField] private float botLookAhead = 1.5f;
+    [Tooltip("Wall layer inside the map so the bot doesnt run into them.")]
+    [SerializeField] private LayerMask botWallLayers;
+    private Vector2 lastBotMove = Vector2.zero;
+
     [Header("Weapon Inventory Limits")]
     [SerializeField] public int base_max_weapons = 2;
     [SerializeField] public int mule_kick_max_weapons = 3;
@@ -178,6 +208,19 @@ public class Spaceman : MonoBehaviour
     private power_pop_script currentPowerPop;
     //Check if the player is in range of a wall buy LOCATION
     private wallbuy_script currentWallBuy;
+
+    // for resets
+    private Vector3 startPosition;
+    private readonly Dictionary<FieldInfo, object> startValues = new Dictionary<FieldInfo, object>();
+    // Settings that belong to the training setup, not to the run, so a reset must not undo them
+    private static readonly HashSet<string> NotReset = new HashSet<string>
+    {
+        nameof(autoMode), nameof(reloadSceneOnDeath),
+        nameof(fleeRange), nameof(shootRange), nameof(shotsPerSecond),
+        nameof(botSpeedScale), nameof(botAimError), nameof(edgeMargin), nameof(scanInterval),
+        nameof(hasBounds),
+    };
+
     private void Awake()
     {
         Application.targetFrameRate = -1;
@@ -205,6 +248,7 @@ public class Spaceman : MonoBehaviour
             hasBounds = true;
         }
         InitializeWeapons();
+        CaptureStartState();
     }
 
     // --- MAP BOUNDS ---
@@ -246,6 +290,8 @@ public class Spaceman : MonoBehaviour
 
     private void Update()
     {
+        if (isDead) return;   // waiting for a scene reload or a training reset
+
         if (!autoMode)
         {
             // Just switched back to manual: stop the leftover auto movement
@@ -272,6 +318,10 @@ public class Spaceman : MonoBehaviour
         {
             Vector2 toTarget = EnemyCenter(autoTarget) - GetAimOrigin();
             if (toTarget.sqrMagnitude > 0.0001f) autoAimDirection = toTarget.normalized;
+
+            // Weaker bots miss sometimes
+            if (botAimError > 0f)
+                autoAimDirection = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(-botAimError, botAimError)) * autoAimDirection;
         }
         else if (moveInput.sqrMagnitude > 0.01f)
         {
@@ -284,7 +334,16 @@ public class Spaceman : MonoBehaviour
         }
     }
 
-    // --- AUTO MODE HELPERS ---
+    //for auto mode
+    public void SetBotSkill(float newFleeRange, float newShootRange, float newShotsPerSecond, float speedScale, float aimErrorDegrees)
+    {
+        fleeRange = Mathf.Max(0f, newFleeRange);
+        shootRange = Mathf.Max(0.5f, newShootRange);
+        shotsPerSecond = Mathf.Max(0.1f, newShotsPerSecond);
+        botSpeedScale = Mathf.Max(0.1f, speedScale);
+        botAimError = Mathf.Max(0f, aimErrorDegrees);
+    }
+
     private Transform FindNearestEnemy(float range)
     {
         Transform nearest = null;
@@ -304,33 +363,72 @@ public class Spaceman : MonoBehaviour
         return nearest;
     }
 
+    // tries 16 directions and picks the safest so the bot circles instead of getting cornered
     private Vector2 GetFleeDirection()
     {
         Vector2 me = transform.position;
-        Vector2 flee = Vector2.zero;
+        float range = Mathf.Max(0.5f, fleeRange);
+        float sense = range * 1.5f;
 
-        // Push away from every enemy inside flee range, harder the closer it is
+        bool threat = false;
         foreach (GameObject enemy in autoEnemies)
         {
             if (enemy == null) continue;
-            Vector2 away = me - EnemyCenter(enemy.transform);
-            float d = away.magnitude;
-            if (d < 0.01f || d > fleeRange) continue;
-            flee += (away / d) * (1f - d / fleeRange);
+            if ((EnemyCenter(enemy.transform) - me).sqrMagnitude < range * range) { threat = true; break; }
         }
 
-        if (flee.sqrMagnitude < 0.0001f) return Vector2.zero; // nothing close: stand and shoot
-
-        // Push away from map edges so it slides along walls instead of getting pinned
-        if (hasBounds)
+        // nothing close, so head back toward the middle or just stand and shoot
+        if (!threat)
         {
-            if (me.x - mapBounds.min.x < edgeMargin) flee.x += 1f;
-            if (mapBounds.max.x - me.x < edgeMargin) flee.x -= 1f;
-            if (me.y - mapBounds.min.y < edgeMargin) flee.y += 1f;
-            if (mapBounds.max.y - me.y < edgeMargin) flee.y -= 1f;
+            lastBotMove = Vector2.zero;
+            if (!hasBounds) return Vector2.zero;
+            Vector2 toCenter = (Vector2)mapBounds.center - me;
+            float roomy = Mathf.Min(mapBounds.extents.x, mapBounds.extents.y) * 0.5f;
+            return toCenter.magnitude > roomy ? toCenter.normalized : Vector2.zero;
         }
 
-        return flee.sqrMagnitude < 0.01f ? Vector2.zero : flee.normalized;
+        const int Directions = 16;
+        Vector2 best = Vector2.zero;
+        float bestScore = float.MaxValue;
+        Vector2 toMiddle = hasBounds ? ((Vector2)mapBounds.center - me).normalized : Vector2.zero;
+
+        for (int i = 0; i < Directions; i++)
+        {
+            float angle = i * Mathf.PI * 2f / Directions;
+            Vector2 dir = new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+            float score = 0f;
+
+            // running at enemies is really bad, running away is good
+            foreach (GameObject enemy in autoEnemies)
+            {
+                if (enemy == null) continue;
+                Vector2 toEnemy = EnemyCenter(enemy.transform) - me;
+                float d = toEnemy.magnitude;
+                if (d < 0.01f || d > sense) continue;
+                float closeness = 1f - d / sense;
+                float facing = Vector2.Dot(dir, toEnemy / d);
+                score += (facing > 0f ? facing * 3f : facing) * closeness * closeness;
+            }
+
+            // dont run into walls or off the map
+            if (hasBounds && !InsideMap(me + dir * botLookAhead, edgeMargin)) score += 3f;
+            if (botWallLayers != 0 && Physics2D.Raycast(me, dir, botLookAhead, botWallLayers)) score += 3f;
+
+            // slight pull to the middle and to keep going the same way so it doesnt jitter
+            score -= 0.3f * Vector2.Dot(dir, toMiddle);
+            score -= 0.5f * Vector2.Dot(dir, lastBotMove);
+
+            if (score < bestScore) { bestScore = score; best = dir; }
+        }
+
+        lastBotMove = best;
+        return best;
+    }
+
+    private bool InsideMap(Vector2 p, float margin)
+    {
+        return p.x > mapBounds.min.x + margin && p.x < mapBounds.max.x - margin &&
+               p.y > mapBounds.min.y + margin && p.y < mapBounds.max.y - margin;
     }
 
     private void AutoShoot()
@@ -365,6 +463,12 @@ public class Spaceman : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (isDead)
+        {
+            rb.linearVelocity = Vector2.zero;
+            return;
+        }
+
         // 1. Snappy movement with acceleration/deceleration
         if (knockbackTimer > 0f)
         {
@@ -372,7 +476,8 @@ public class Spaceman : MonoBehaviour
         }
         else
         {
-            Vector2 targetVelocity = moveInput.normalized * maxSpeed;
+            float speed = maxSpeed * (autoMode ? botSpeedScale : 1f);
+            Vector2 targetVelocity = moveInput.normalized * speed;
             Vector2 current = rb.linearVelocity;
 
             float rate;
@@ -451,6 +556,7 @@ public class Spaceman : MonoBehaviour
     // All manual shooting goes through here so fire rate is always respected
     private void TryFire(bool fromPress)
     {
+        if (isDead) return;
         if (IsReloading) return;
         if (Time.time < nextFireTime) return;   // Shoot() sets nextFireTime from prime_fireRate
 
@@ -464,7 +570,7 @@ public class Spaceman : MonoBehaviour
         }
         else if (fromPress)
         {
-            Debug.Log("No Ammo");   // only on a click, so holding doesn't spam the console
+            GameLog.Log("No Ammo");   // only on a click, so holding doesn't spam the console
         }
     }
     private void Shoot()
@@ -512,7 +618,7 @@ public class Spaceman : MonoBehaviour
             }
             else
             {
-                Debug.Log("No Ammo");
+                GameLog.Log("No Ammo");
             }
         }
     }
@@ -533,7 +639,7 @@ public class Spaceman : MonoBehaviour
     {
         IsReloading = true;
 
-        Debug.Log("Reloading...");
+        GameLog.Log("Reloading...");
 
         // Wait for reload duration
         yield return new WaitForSeconds(prime_wpn_reloadTime);
@@ -550,7 +656,7 @@ public class Spaceman : MonoBehaviour
 
         IsReloading = false;
 
-        Debug.Log($"Reload complete! Magazine: {prime_wpn_mag} | Reserve: {prime_wpn_reserve}");
+        GameLog.Log($"Reload complete! Magazine: {prime_wpn_mag} | Reserve: {prime_wpn_reserve}");
     }
     //INITIALIZE WEAPONS
     private void InitializeWeapons()
@@ -616,7 +722,7 @@ public class Spaceman : MonoBehaviour
             }
         }
 
-        Debug.Log("No other weapons available!");
+        GameLog.Log("No other weapons available!");
     }
 
     //save weapon
@@ -654,7 +760,7 @@ public class Spaceman : MonoBehaviour
     {
         if (IsReloading)
         {
-            Debug.Log("Cannot switch weapons while reloading!");
+            GameLog.Log("Cannot switch weapons while reloading!");
             return;
         }
 
@@ -734,7 +840,7 @@ public class Spaceman : MonoBehaviour
                 break;
         }
 
-        Debug.Log($"Switched to weapon ID: {prime_wpn_id}, Slot: {slot + 1}");
+        GameLog.Log($"Switched to weapon ID: {prime_wpn_id}, Slot: {slot + 1}");
     }
 
     // --- DAMAGE & TRIGGER INTERACTIONS ---
@@ -755,31 +861,70 @@ public class Spaceman : MonoBehaviour
 
     private void OnCollisionEnter2D(Collision2D collision)
     {
-        // Enemy collision damage
-        if (collision.gameObject.CompareTag(EnemyTag))
-        {
-            // Enemy contact damage: only enemies with an EnemyContactDamage component hurt on touch
-            EnemyContactDamage hurt = collision.gameObject.GetComponentInParent<EnemyContactDamage>();
-            if (hurt != null && hurt.enabled)
-            {
-                TakeDamage(hurt.Damage, collision.transform.position);
-            }
-        }
+        // Enemy collision damage: a fresh touch always hurts (same as before)
+        TryContactDamage(collision, false);
+    }
+
+    private void OnCollisionStay2D(Collision2D collision)
+    {
+        // An enemy that KEEPS touching (e.g. pinning you in a corner) used to never hurt again,
+        // because only the first touch counted. Now it hurts again every contactDamageInterval.
+        TryContactDamage(collision, true);
+    }
+
+    private void OnCollisionExit2D(Collision2D collision)
+    {
+        lastContactHit.Remove(collision.gameObject);
+    }
+
+    private void TryContactDamage(Collision2D collision, bool stillTouching)
+    {
+        if (!collision.gameObject.CompareTag(EnemyTag)) return;
+
+        // Enemy contact damage: only enemies with an EnemyContactDamage component hurt on touch
+        EnemyContactDamage hurt = collision.gameObject.GetComponentInParent<EnemyContactDamage>();
+        if (hurt == null || !hurt.enabled) return;
+
+        GameObject enemy = collision.gameObject;
+        if (stillTouching && lastContactHit.TryGetValue(enemy, out float last) && Time.time - last < contactDamageInterval)
+            return;
+
+        lastContactHit[enemy] = Time.time;
+        TakeDamage(hurt.Damage, collision.transform.position);
     }
 
     public void TakeDamage(int damageAmount, Vector3 attackerPosition)
     {
+        if (isDead) return;              // already dead: ignore extra hits on the same frame
+        if (damageAmount <= 0) return;
+
+        int hpLost = Mathf.Min(damageAmount, Mathf.Max(0, lives));   // don't count overkill
         lives -= damageAmount;
         CamFollow.Shake(0.2f, 0.2f);
-        Debug.Log($"Player took damage! Remaining Lives: {lives}");
-
-        if (hitCoroutine != null) StopCoroutine(hitCoroutine);
-        hitCoroutine = StartCoroutine(HurtSequenceRoutine(attackerPosition));
+        GameLog.Log($"Player took damage! Remaining Lives: {lives}");
+        Damaged?.Invoke(hpLost, attackerPosition);
 
         if (lives <= 0)
         {
-            GameOver();
+            Die();
+            return;
         }
+
+        if (hitCoroutine != null) StopCoroutine(hitCoroutine);
+        hitCoroutine = StartCoroutine(HurtSequenceRoutine(attackerPosition));
+    }
+
+    private void Die()
+    {
+        if (isDead) return;
+        isDead = true;
+        lives = 0;
+        moveInput = Vector2.zero;
+        rb.linearVelocity = Vector2.zero;
+        GameLog.Log("Player died.");
+
+        Died?.Invoke();
+        if (reloadSceneOnDeath) GameOver();
     }
 
     private IEnumerator HurtSequenceRoutine(Vector3 attackerPosition)
@@ -808,13 +953,59 @@ public class Spaceman : MonoBehaviour
     {
         scrap += amount;
         if (scrapUI != null) scrapUI.UpdateScrap(scrap);
-        Debug.Log($"Scrap collected! Total: {scrap}");
+        GameLog.Log($"Scrap collected! Total: {scrap}");
+    }
+
+    //refills ammo for training since bot does not buy ammo
+    public void RefillAmmo()
+    {
+        prime_wpn_mag = prime_wpn_mag_max;
+        prime_wpn_reserve = prime_wpn_reserve_max;
+        wpn1_mag = wpn1_mag_max; wpn1_reserve = wpn1_reserve_max;
+        wpn2_mag = wpn2_mag_max; wpn2_reserve = wpn2_reserve_max;
+        wpn3_mag = wpn3_mag_max; wpn3_reserve = wpn3_reserve_max;
+        GameLog.Log("Ammo refilled.");
+    }
+
+    // a gun the training manager can hand the bot
+    [Serializable]
+    public struct WeaponLoadout
+    {
+        public string name;
+        public int damage;
+        public float fireRate;
+        public int magSize;
+        public int reserve;
+        public float reloadTime;
+        public int pellets;
+        public float spread;
+        public int pierce;
+        public float bulletSpeed;
+        public bool automatic;
+    }
+
+    // swaps the bot to this gun in slot 1 with full ammo
+    public void EquipLoadout(WeaponLoadout w)
+    {
+        prime_wpn_damage = wpn1_damage = w.damage;
+        prime_fireRate = wp1_fireRate = w.fireRate;
+        prime_wpn_mag_max = wpn1_mag_max = w.magSize;
+        prime_wpn_mag = wpn1_mag = w.magSize;
+        prime_wpn_reserve_max = wpn1_reserve_max = w.reserve;
+        prime_wpn_reserve = wpn1_reserve = w.reserve;
+        prime_wpn_reloadTime = wp1_reloadTime = w.reloadTime;
+        prime_pellets = wp1_pellets = Mathf.Max(1, w.pellets);
+        prime_spread = wp1_spread = w.spread;
+        prime_pierce = wp1_pierce = w.pierce;
+        prime_bulletSpeed = wp1_bulletSpeed = w.bulletSpeed;
+        prime_wpn_automatic = wp1_automatic = w.automatic;
+        GameLog.Log($"Bot weapon: {w.name}");
     }
 
     public void Heal(int amount)
     {
         lives = Mathf.Min(lives + amount, maxLives);
-        Debug.Log($"Healed! Lives: {lives}/{maxLives}");
+        GameLog.Log($"Healed! Lives: {lives}/{maxLives}");
     }
 
     public void Respawn(Vector3 targetPosition)
@@ -825,6 +1016,71 @@ public class Spaceman : MonoBehaviour
             rb.linearVelocity = Vector2.zero;
         }
     }
+
+    //reset
+    private void CaptureStartState()
+    {
+        startPosition = transform.position;
+        startValues.Clear();
+
+        const BindingFlags flags = BindingFlags.Instance | BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.DeclaredOnly;
+        foreach (FieldInfo f in typeof(Spaceman).GetFields(flags))
+        {
+            if (NotReset.Contains(f.Name)) continue;
+
+         
+            Type t = f.FieldType;
+            if (t.IsPrimitive || t.IsEnum || t == typeof(string) || t == typeof(Vector2) || t == typeof(Vector3))
+                startValues[f] = f.GetValue(this);
+        }
+    }
+
+    // Puts the player back exactly how the run started: health, scrap, ammo,
+    // weapons, perks, position
+    public void ResetPlayer()
+    {
+        if (startValues.Count == 0) CaptureStartState();   // called before Start() ran
+
+        StopAllCoroutines();          // reload or hurt animation in progress
+        hitCoroutine = null;
+
+        foreach (KeyValuePair<FieldInfo, object> kv in startValues)
+        {
+            // One bad field must not stop the rest of the reset
+            try { kv.Key.SetValue(this, kv.Value); }
+            catch (Exception e) { Debug.LogWarning($"ResetPlayer couldn't reset '{kv.Key.Name}': {e.Message}"); }
+        }
+
+        isDead = false;
+        IsReloading = false;
+        hasMuleKick = false;
+        _thunderblast = false;
+        PERKS_ORDER.Clear();
+        InitializeWeapons();
+
+        currentPowerPop = null;
+        currentWallBuy = null;
+        lastContactHit.Clear();
+        autoTarget = null;
+        autoEnemies = new GameObject[0];
+
+        //clear timers
+        nextFireTime = 0f;
+        nextShotTime = 0f;
+        nextScanTime = 0f;
+
+        transform.position = startPosition;
+        rb.position = startPosition;
+        rb.linearVelocity = Vector2.zero;
+
+        if (anim != null)
+        {
+            anim.ResetTrigger("hurt");
+            anim.SetBool("walk", false);
+        }
+        if (scrapUI != null) scrapUI.UpdateScrap(scrap);
+    }
+
     //SODAS
     // Called by the power-up when you walk into its radius
     public void RegisterPerks(power_pop_script powerPop)
@@ -869,7 +1125,7 @@ public class Spaceman : MonoBehaviour
             }
             else
             {
-                Debug.Log("Nothing to interact with.");
+                GameLog.Log("Nothing to interact with.");
             }
         }
     }
@@ -879,21 +1135,21 @@ public class Spaceman : MonoBehaviour
         // 1. Check if the player already owns this specific perk
         if (PERKS_ORDER.ContainsValue(perkName))
         {
-            Debug.Log($"You already own {perkName}!");
+            GameLog.Log($"You already own {perkName}!");
             return;
         }
 
         // 2. Check max perk limit (4-perk limit)
         if (perk_count >= max_perk_count)
         {
-            Debug.Log("Maximum perk limit reached (4/4)!");
+            GameLog.Log("Maximum perk limit reached (4/4)!");
             return;
         }
 
         // 3. Check if player has enough scrap
         if (scrap < cost)
         {
-            Debug.Log($"Not enough scrap! Need {cost}, but you only have {scrap}.");
+            GameLog.Log($"Not enough scrap! Need {cost}, but you only have {scrap}.");
             return;
         }
 
@@ -908,7 +1164,7 @@ public class Spaceman : MonoBehaviour
         // 6. Tell the machine to apply its unique perk effect to the player
         perkMachine.ApplyEffect(this);
 
-        Debug.Log($"Successfully purchased {perkName}! Total Perks: {perk_count} | Scrap left: {scrap}");
+        GameLog.Log($"Successfully purchased {perkName}! Total Perks: {perk_count} | Scrap left: {scrap}");
     }
     //try to buy a wall weapon
     // --- WALL-BUY PURCHASE SYSTEM (2-Weapon Max) ---
@@ -920,9 +1176,9 @@ public class Spaceman : MonoBehaviour
         // Check whether player already owns this weapon.
         bool alreadyOwns = false;
 
-        Debug.Log("========== WALL BUY DEBUG ==========");
-        Debug.Log($"Max Weapons: {maxWeapons}");
-        Debug.Log($"Inventory Count: {weapon_ids.Count}");
+        GameLog.Log("========== WALL BUY DEBUG ==========");
+        GameLog.Log($"Max Weapons: {maxWeapons}");
+        GameLog.Log($"Inventory Count: {weapon_ids.Count}");
 
         for (int i = 0; i < maxWeapons; i++)
         {
@@ -938,7 +1194,7 @@ public class Spaceman : MonoBehaviour
 
         if (scrap < actualCost)
         {
-            Debug.Log($"Not enough scrap! Need {actualCost}, but you have {scrap}.");
+            GameLog.Log($"Not enough scrap! Need {actualCost}, but you have {scrap}.");
             return;
         }
 
@@ -947,13 +1203,13 @@ public class Spaceman : MonoBehaviour
 
         if (scrapUI != null)
             scrapUI.UpdateScrap(scrap);
-        Debug.Log("STEP 1: About to call ApplyWeapon");
+        GameLog.Log("STEP 1: About to call ApplyWeapon");
 
         wallBuy.ApplyWeapon(this);
 
-        Debug.Log("STEP 2: ApplyWeapon finished");
+        GameLog.Log("STEP 2: ApplyWeapon finished");
 
-        Debug.Log($"Wall buy successful! Scrap left: {scrap}");
+        GameLog.Log($"Wall buy successful! Scrap left: {scrap}");
     }
 
     // Call this from Mule Kick's ApplyEffect when purchased
@@ -967,7 +1223,7 @@ public class Spaceman : MonoBehaviour
             weapon_ids.Add(-1);
         }
 
-        Debug.Log("Mule Kick acquired! Weapon limit increased to 3.");
+        GameLog.Log("Mule Kick acquired! Weapon limit increased to 3.");
     }
 
     // Helper property to check current dynamic weapon limit
