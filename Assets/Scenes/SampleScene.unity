@@ -6504,7 +6504,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6174454997019991297, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_text
-      value: GUN
+      value: '[Q] GUN'
       objectReference: {fileID: 0}
     - target: {fileID: 6174454997019991297, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_fontSize
@@ -7783,7 +7783,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: WAVE
+  m_text: WAVE 1
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
   m_sharedMaterial: {fileID: -5446195790938191706, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
@@ -152503,7 +152503,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: 20/25 HP
+  m_text: 10 LEFT
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
   m_sharedMaterial: {fileID: -5446195790938191706, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
