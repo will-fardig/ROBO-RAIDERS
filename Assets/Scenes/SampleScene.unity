@@ -4845,7 +4845,7 @@ GameObject:
   - component: {fileID: 16569680}
   - component: {fileID: 16569679}
   m_Layer: 5
-  m_Name: HealthBarBackground
+  m_Name: WaveBarBackground
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6404,23 +6404,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 350
+      value: 420
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 90
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6456,7 +6456,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 180
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6684,23 +6684,23 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_SizeDelta.x
-      value: 350
+      value: 280
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_SizeDelta.y
-      value: 90
+      value: 100
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalScale.z
-      value: 1.3089422
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6736,7 +6736,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: 40
+      value: 160
       objectReference: {fileID: 0}
     - target: {fileID: 2516526049694255100, guid: b77cd1e60b84079468ad013487c36f0f, type: 3}
       propertyPath: m_LocalEulerAnglesHint.x
@@ -6851,8 +6851,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 0, y: -38.2}
-  m_SizeDelta: {x: 150, y: 16}
+  m_AnchoredPosition: {x: 194.2, y: 92}
+  m_SizeDelta: {x: 100, y: 16}
   m_Pivot: {x: 0.5, y: 0}
 --- !u!114 &303259987
 MonoBehaviour:
@@ -6933,7 +6933,7 @@ GameObject:
   - component: {fileID: 409202135}
   - component: {fileID: 409202134}
   m_Layer: 5
-  m_Name: HealthBarFill
+  m_Name: WaveBarFill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7486,8 +7486,7 @@ GameObject:
   - component: {fileID: 659263849}
   - component: {fileID: 659263853}
   - component: {fileID: 659263852}
-  - component: {fileID: 659263851}
-  - component: {fileID: 659263850}
+  - component: {fileID: 659263854}
   m_Layer: 5
   m_Name: WavePanel
   m_TagString: Untagged
@@ -7517,34 +7516,6 @@ RectTransform:
   m_AnchoredPosition: {x: 40, y: 40}
   m_SizeDelta: {x: 420, y: 110}
   m_Pivot: {x: 0, y: 0}
---- !u!114 &659263850
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659263848}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0087f3639ba0f2b42a016942de4fe2c9, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBarDemo
-  player: {fileID: 1392688781}
---- !u!114 &659263851
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 659263848}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee32d0fcddaa71541a39c994a080f978, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HealthBarUI
-  player: {fileID: 1392688781}
-  healthBarFill: {fileID: 409202134}
-  healthValueText: {fileID: 1043539056}
 --- !u!114 &659263852
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7583,6 +7554,24 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 659263848}
   m_CullTransparentMesh: 1
+--- !u!114 &659263854
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 659263848}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c669f2f16d223484ab7cde6e6339a7a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WaveCounterUI
+  waves: {fileID: 1578377126}
+  waveLabel: {fileID: 831233882}
+  valueText: {fileID: 1043539056}
+  barFill: {fileID: 409202134}
+  barSlideSpeed: 1.5
+  breakColor: {r: 0.55, g: 0.6, b: 0.68, a: 1}
 --- !u!1 &749889963
 GameObject:
   m_ObjectHideFlags: 0
@@ -7617,8 +7606,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 128, y: 128}
+  m_AnchoredPosition: {x: 194.20007, y: 112}
+  m_SizeDelta: {x: 96, y: 96}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &749889965
 MonoBehaviour:
@@ -7749,7 +7738,7 @@ GameObject:
   - component: {fileID: 831233883}
   - component: {fileID: 831233882}
   m_Layer: 5
-  m_Name: HealthLabel
+  m_Name: WaveLabel
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7794,7 +7783,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: HEALTH
+  m_text: WAVE
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
   m_sharedMaterial: {fileID: -5446195790938191706, guid: 17026e7bbdd5b574b93eed30b83b3038, type: 2}
@@ -152469,7 +152458,7 @@ GameObject:
   - component: {fileID: 1043539057}
   - component: {fileID: 1043539056}
   m_Layer: 5
-  m_Name: HealthValueText
+  m_Name: WaveValueText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -154570,7 +154559,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 473.3, y: -470}
+  m_AnchoredPosition: {x: 475, y: -479}
   m_SizeDelta: {x: 200, y: 100}
   m_Pivot: {x: 1, y: 0}
 --- !u!114 &2000416595
