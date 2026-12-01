@@ -14,8 +14,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
   enemyCount:
     mode: 1
-    baseValue: 10
-    perWave: 4
+    baseValue: 20
+    perWave: 8
     curve:
       serializedVersion: 2
       m_Curve:
@@ -134,8 +134,8 @@ MonoBehaviour:
     max: 12
   maxAlive:
     mode: 1
-    baseValue: 12
-    perWave: 2
+    baseValue: 20
+    perWave: 8
     curve:
       serializedVersion: 2
       m_Curve:
@@ -161,7 +161,7 @@ MonoBehaviour:
       m_PostInfinity: 2
       m_RotationOrder: 4
     min: 1
-    max: 40
+    max: 200
   bigEnemyShare:
     mode: 1
     baseValue: 0.1
@@ -193,9 +193,9 @@ MonoBehaviour:
     min: 0
     max: 0.04
   healthMultiplier:
-    mode: 0
+    mode: 1
     baseValue: 1
-    perWave: 0
+    perWave: 0.05
     curve:
       serializedVersion: 2
       m_Curve:
@@ -223,9 +223,9 @@ MonoBehaviour:
     min: 0.1
     max: 20
   speedMultiplier:
-    mode: 0
+    mode: 1
     baseValue: 1
-    perWave: 0
+    perWave: 0.15
     curve:
       serializedVersion: 2
       m_Curve:

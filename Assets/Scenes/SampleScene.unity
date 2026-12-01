@@ -152804,7 +152804,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1352883779}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Firepoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153005,7 +153005,7 @@ GameObject:
   - component: {fileID: 1392688782}
   - component: {fileID: 1392688783}
   - component: {fileID: 1392688784}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spaceman_1
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -153111,9 +153111,6 @@ MonoBehaviour:
   regen_time_delay: 5
   nextRegenTime: 0
   reloadSceneOnDeath: 1
-  deathToMenuDelay: 3
-  deathColor: {r: 1, g: 0.3, b: 0.3, a: 1}
-  deathFadeTime: 0.8
   contactDamageInterval: 0.75
   flashDuration: 0.5
   knockbackForce: 6
@@ -153527,11 +153524,13 @@ MonoBehaviour:
     groupSizeMin: 1
     groupSizeMax: 3
     maxAlive: 12
+    bigEnemyShare: 0
     healthMultiplier: 1
     speedMultiplier: 1
     damageMultiplier: 1
     scrapMultiplier: 1
     intermission: 8
+  bigEnemyType: 1
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
@@ -155511,7 +155510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3631180959819105115, guid: dcb05028260c75947ad5f37088923901, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9168287618468213965, guid: dcb05028260c75947ad5f37088923901, type: 3}
       propertyPath: m_SortingLayer
