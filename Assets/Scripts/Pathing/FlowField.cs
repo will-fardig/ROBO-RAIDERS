@@ -118,6 +118,13 @@ public class FlowField : MonoBehaviour
         Physics2D.SyncTransforms();
         Vector2 box = Vector2.one * blockCheckSize;
 
+        // Locked buyable doors block too. They stay off the Walls layer because their
+        // big "press interact" trigger would block everything around them; only their solid part counts.
+        List<Collider2D> doorBlockers = new List<Collider2D>();
+        foreach (Door_Purchase_Script door in FindObjectsByType<Door_Purchase_Script>(FindObjectsSortMode.None))
+            foreach (Collider2D col in door.GetComponents<Collider2D>())
+                if (!col.isTrigger && col.enabled) doorBlockers.Add(col);
+        Vector2 half = box * 0.5f;
         int open = 0;
         for (int y = 0; y < height; y++)
         {
@@ -125,12 +132,26 @@ public class FlowField : MonoBehaviour
             {
                 Vector2 center = LocalToWorld(x, y);
                 bool floor = floorTilemap.HasTile(floorTilemap.WorldToCell(center));
-                bool blocked = floor && Physics2D.OverlapBox(center, box, 0f, blockerLayers) != null;
+                bool blocked = floor && (Physics2D.OverlapBox(center, box, 0f, blockerLayers) != null
+                                         || HitsDoor(doorBlockers, center, half));
                 walkable[x + y * width] = floor && !blocked;
                 if (walkable[x + y * width]) open++;
             }
         }
         Debug.Log($"[FlowField:{fieldId}] Grid {width}x{height} ({cellSize:0.##}u cells), {open} walkable");
+    }
+
+    private static bool HitsDoor(List<Collider2D> doors, Vector2 c, Vector2 half)
+    {
+        foreach (Collider2D d in doors)
+        {
+            if (d == null) continue;
+            if (d.OverlapPoint(c) ||
+                d.OverlapPoint(c + new Vector2(half.x, half.y)) || d.OverlapPoint(c + new Vector2(-half.x, half.y)) ||
+                d.OverlapPoint(c + new Vector2(half.x, -half.y)) || d.OverlapPoint(c + new Vector2(-half.x, -half.y)))
+                return true;
+        }
+        return false;
     }
 
     // Call after opening a door / turning on the power. Waits a frame because

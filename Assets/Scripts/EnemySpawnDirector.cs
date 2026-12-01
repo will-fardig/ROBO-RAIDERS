@@ -263,6 +263,10 @@ public class EnemySpawnDirector : MonoBehaviour
         // not in a wall
         if (obstacleLayer != 0 && Physics2D.OverlapCircle(pos, 0.4f, obstacleLayer) != null) return false;
 
+        // has to be able to walk to the player (not behind a locked door)
+        FlowField field = FlowField.Instance;
+        if (field != null && !field.CanReachTarget(pos)) return false;
+
         return true;
     }
 
