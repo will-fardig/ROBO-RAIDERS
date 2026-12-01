@@ -15,7 +15,7 @@ public class EnemySpawnDirector : MonoBehaviour
     [SerializeField] private int[] enemyCosts;            // cost for each
 
     [Header("Grid")]
-    [SerializeField] private Tilemap groundTilemap;      
+    [SerializeField] private Tilemap groundTilemap;
     [SerializeField] private int columns = 8;
     [SerializeField] private int rows = 6;
     [SerializeField] private float edgePadding = 1f;      // keep points away from the walls
@@ -26,7 +26,7 @@ public class EnemySpawnDirector : MonoBehaviour
     [SerializeField] private int maxGroupSize = 8;
     [SerializeField] private float spacing = 0.8f;         // gap between enemies in a group
     [SerializeField] private float pointCooldown = 2f;     // wait before same point can spawn again
-    [SerializeField] private LayerMask obstacleLayer;     
+    [SerializeField] private LayerMask obstacleLayer;
 
     [Header("Budget")]
     public bool useBudget = true;
@@ -59,6 +59,12 @@ public class EnemySpawnDirector : MonoBehaviour
     public int EnemyTypeCount => enemyPrefabs.Length;
     public int FormationCount => 4;
     public int AliveCount => aliveEnemies.Count;
+    public int MaxGroupSize => maxGroupSize;
+    public int MaxEnemies => maxEnemies;
+
+
+    public int WaitAction => points.Length;
+    public int PointChoiceCount => points.Length + 1;
 
     void Awake()
     {
@@ -118,7 +124,7 @@ public class EnemySpawnDirector : MonoBehaviour
         float cellW = width / columns;
         float cellH = height / rows;
 
-        
+
         // index goes left to right, bottom to top (index = row * columns + col)
         for (int r = 0; r < rows; r++)
         {
@@ -132,10 +138,26 @@ public class EnemySpawnDirector : MonoBehaviour
     }
 
     // Agent will call this later
+    
     public int ExecuteAction(int point, int type, int formation, int size)
     {
         if (point < 0 || point >= points.Length) return 0; // do nothing
         return SpawnGroup(point, type, (Formation)formation, size + 1);
+    }
+
+  //for agent later
+    public bool[] GetPointMask()
+    {
+        bool[] mask = new bool[points.Length + 1];
+        for (int i = 0; i < points.Length; i++) mask[i] = CanSpawnAt(i);
+        mask[points.Length] = true;
+        return mask;
+    }
+
+    public bool AnyValidPoint()
+    {
+        for (int i = 0; i < points.Length; i++) if (CanSpawnAt(i)) return true;
+        return false;
     }
 
     // returns how many actually spawned
@@ -185,7 +207,7 @@ public class EnemySpawnDirector : MonoBehaviour
         {
             cooldowns[point] = Time.time + pointCooldown;
             totalSpawned += spawned;
-            Debug.Log($"Spawned {spawned} enemies at point {point} ({formation})");
+            GameLog.Log($"Spawned {spawned} enemies at point {point} ({formation})");
         }
         return spawned;
     }
@@ -250,7 +272,7 @@ public class EnemySpawnDirector : MonoBehaviour
         return enemyCosts[type];
     }
 
-  
+
     // where the agent can pick
     public bool[] GetValidPoints()
     {
@@ -267,17 +289,18 @@ public class EnemySpawnDirector : MonoBehaviour
     {
         List<float> info = new List<float>();
 
-        info.Add(budget / maxBudget);
-        info.Add((float)aliveEnemies.Count / maxEnemies);
-        if (spaceman != null) info.Add((float)spaceman.Lives / spaceman.MaxLives);
+        // Guards against dividing by 0 to keep training from breaking
+        info.Add(maxBudget > 0f ? Mathf.Clamp01(budget / maxBudget) : 0f);
+        info.Add(maxEnemies > 0 ? Mathf.Clamp01((float)aliveEnemies.Count / maxEnemies) : 0f);
+        if (spaceman != null && spaceman.MaxLives > 0) info.Add(Mathf.Clamp01((float)spaceman.Lives / spaceman.MaxLives));
         else info.Add(0);
 
-        float mapSize = mapBounds.size.magnitude;
+        float mapSize = Mathf.Max(0.01f, mapBounds.size.magnitude);
 
         for (int i = 0; i < points.Length; i++)
         {
             info.Add(CanSpawnAt(i) ? 1 : 0);
-            info.Add(Mathf.Clamp01(EnemiesNear(points[i], 3f) / (float)maxGroupSize));
+            info.Add(Mathf.Clamp01(EnemiesNear(points[i], 3f) / (float)Mathf.Max(1, maxGroupSize)));
 
             if (spaceman != null)
                 info.Add(Mathf.Clamp01(Vector2.Distance(points[i], spaceman.transform.position) / mapSize));
@@ -297,14 +320,22 @@ public class EnemySpawnDirector : MonoBehaviour
         return count;
     }
 
-    // resets everything
-    public void ResetDirector()
+    // removes every enemy for resets
+    public void ClearEnemies()
     {
         foreach (GameObject e in aliveEnemies)
         {
-            if (e != null) Destroy(e);
+            if (e == null) continue;
+            e.SetActive(false);   // gone right now, not at the end of the frame
+            Destroy(e);
         }
         aliveEnemies.Clear();
+    }
+
+    // resets everything
+    public void ResetDirector()
+    {
+        ClearEnemies();
         budget = startBudget;
         totalSpawned = 0;
         totalKilled = 0;
@@ -330,5 +361,5 @@ public class EnemySpawnDirector : MonoBehaviour
         ExecuteAction(point, type, formation, size);
     }
 
-    
+
 }

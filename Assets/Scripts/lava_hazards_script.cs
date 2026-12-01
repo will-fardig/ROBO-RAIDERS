@@ -3,7 +3,7 @@ using UnityEngine.Tilemaps;
 
 public class lava_hazards_script : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+
     private Tilemap hazardTilemap;
     [SerializeField] private Spaceman _spaceman;
 
@@ -16,7 +16,7 @@ public class lava_hazards_script : MonoBehaviour
     {
         // Automatically grab the Tilemap component attached to this GameObject
         hazardTilemap = GetComponent<Tilemap>();
-        _spaceman = FindAnyObjectByType<Spaceman>();
+        if (_spaceman == null) _spaceman = FindAnyObjectByType<Spaceman>();
 
         if (hazardTilemap == null)
         {
@@ -26,33 +26,29 @@ public class lava_hazards_script : MonoBehaviour
 
     private void OnTriggerStay2D(Collider2D collision)
     {
+        if (hazardTilemap == null || _spaceman == null) return;
+
         // Check if the colliding object is your player
         if (collision.CompareTag("Player") || collision.gameObject.name.Contains("Spaceman_1"))
         {
-            // Optional: If you want to check if they are standing on a specific tile coordinate
+            // Check if they are standing on a hazard tile
             Vector3 contactPoint = collision.transform.position; // Approximate contact point
             Vector3Int cellPosition = hazardTilemap.WorldToCell(contactPoint);
 
-            // Check if there is actually a tile at this grid position
             if (hazardTilemap.HasTile(cellPosition))
             {
                 if (Time.time >= nextDamageTime)
                 {
-                    ApplyHazardDamage(collision.gameObject, contactPoint);
+                    ApplyHazardDamage(contactPoint);
                     nextDamageTime = Time.time + damageCooldown;
                 }
             }
         }
     }
 
-    void ApplyHazardDamage(GameObject player, Vector3 contactPoint)
+    void ApplyHazardDamage(Vector3 contactPoint)
     {
-        // Option A: If your player script has a public method to take damage
-        // PlayerHealth playerHealth = player.GetComponent<PlayerHealth>();
-        // if (playerHealth != null) { playerHealth.TakeDamage(damageAmount); }
-
-        // Option B: Debug log to verify it's working
         _spaceman.TakeDamage(damageAmount, contactPoint);
-        Debug.Log($"Player stepped on a hazard tile at coordinate! Took {damageAmount} damage.");
+        GameLog.Log($"Player stepped on a hazard tile! Took {damageAmount} damage.");
     }
 }

@@ -17,7 +17,7 @@ public class soda_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.RegisterPerks(this);
-                Debug.Log("In range of consumable. Press interact.");
+                GameLog.Log("In range of consumable. Press interact.");
             }
         }
     }
@@ -30,7 +30,7 @@ public class soda_script : MonoBehaviour
             if (spaceman != null)
             {
                 spaceman.UnregisterPerks(this);
-                Debug.Log("Left Consumable range.");
+                GameLog.Log("Left Consumable range.");
             }
         }
     }
@@ -43,7 +43,7 @@ public class soda_script : MonoBehaviour
         {
             spaceman.maxLives = 25;
             spaceman.lives = spaceman.maxLives; // Fill health to the new max
-            Debug.Log("Reach for PowerPop Tonight! Max lives increased.");
+            GameLog.Log("Reach for PowerPop Tonight! Max lives increased.");
         }
         if (perkID==2)
         {
@@ -55,7 +55,7 @@ public class soda_script : MonoBehaviour
             spaceman.wp1_pellets = spaceman.wp1_pellets * 2;
             spaceman.wp2_pellets = spaceman.wp2_pellets * 2;
             spaceman.wp3_pellets = spaceman.wp3_pellets * 2;
-            Debug.Log("Double Trouble Tonic - enjoy the extra fire rate");
+            GameLog.Log("Double Trouble Tonic - enjoy the extra fire rate");
         }
         if (perkID == 3)
         {
@@ -63,7 +63,7 @@ public class soda_script : MonoBehaviour
             spaceman.wp1_reloadTime = spaceman.wp1_reloadTime / 2;
             spaceman.wp2_reloadTime = spaceman.wp2_reloadTime / 2;
             spaceman.wp3_reloadTime = spaceman.wp3_reloadTime / 2;
-            Debug.Log("Fizzy Fastness - reload faster!");
+            GameLog.Log("Fizzy Fastness - reload faster!");
         }
         if (perkID == 4)
         {
@@ -72,11 +72,11 @@ public class soda_script : MonoBehaviour
                 spaceman.has_comeback_cola = true;
                 spaceman.comeback_cola_count += 1;
                 spaceman.regen_time_delay /= 2;
-                Debug.Log("Enjoy you second chance at life with Comeback Cola!");
+                GameLog.Log("Enjoy you second chance at life with Comeback Cola!");
             }
             else
             {
-                Debug.Log("Can only buy comeback cola 3 times");
+                GameLog.Log("Can only buy comeback cola 3 times");
                 spaceman.scrap += 500;
             }
         }
@@ -86,7 +86,7 @@ public class soda_script : MonoBehaviour
             {
                 spaceman.scrap -= sodaCost; // Deduct the cost of the perk from the player's scrap
                 modWeaponScript.ApplyWeaponMod(spaceman);
-                Debug.Log($"Successfully purchased your weapon using {perkName}!");
+                GameLog.Log($"Successfully purchased your weapon using {perkName}!");
             }
         }
     }
