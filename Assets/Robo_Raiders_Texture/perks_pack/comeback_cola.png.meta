@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 8ee44fcdd21c722458ca118f13d16c7b
+guid: e4eb095804dd1d74b8a0feceffd75f5c
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -2168828976366519335
-    second: barrier_texture_0
+      213: -273299621615907022
+    second: comeback_cola_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -113,13 +113,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: barrier_texture_0
+      name: comeback_cola_0
       rect:
         serializedVersion: 2
-        x: 0
-        y: 9
-        width: 32
-        height: 15
+        x: 2
+        y: 0
+        width: 12
+        height: 16
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -128,8 +128,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9db79157985c6e1e0800000000000000
-      internalID: -2168828976366519335
+      spriteID: 23fc550317b053cf0800000000000000
+      internalID: -273299621615907022
       vertices: []
       indices: 
       edges: []
@@ -148,7 +148,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      barrier_texture_0: -2168828976366519335
+      comeback_cola_0: -273299621615907022
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

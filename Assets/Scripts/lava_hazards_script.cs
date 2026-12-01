@@ -4,13 +4,6 @@ using UnityEngine.Tilemaps;
 public class lava_hazards_script : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-
-
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
     private Tilemap hazardTilemap;
     [SerializeField] private Spaceman _spaceman;
 
