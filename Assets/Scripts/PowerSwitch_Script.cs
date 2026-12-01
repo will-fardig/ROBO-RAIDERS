@@ -47,6 +47,7 @@ public class PowerSwitch_Script : MonoBehaviour
         {
             PowerSwitchEnabled = true;
             Destroy(tilemapToDestroy);
+            FlowField.RebuildAllNextFrame();
             Debug.Log("Power restored!");
         }
 

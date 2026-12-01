@@ -62,6 +62,8 @@ public class Door_Purchase_Script : MonoBehaviour
 
         Debug.Log("Area unlocked!");
 
+        FlowField.RebuildAllNextFrame();   // let enemies path (and spawn) through here now
+
         // Destroy this door prefab
         Destroy(gameObject);
     }

@@ -52,6 +52,7 @@ public class FlowField : MonoBehaviour
     private int[] next;
     private readonly Queue<int> queue = new Queue<int>();
     private float timer;
+    private int rebuildOnFrame = -1;   // set by RebuildAllNextFrame
 
     private static readonly int[] DX = { 1, -1, 0, 0, 1, 1, -1, -1 };
     private static readonly int[] DY = { 0, 0, 1, -1, 1, -1, 1, -1 };
@@ -80,6 +81,14 @@ public class FlowField : MonoBehaviour
 
     private void Update()
     {
+        // A door or barrier was removed: redo the walls now that it's really gone
+        if (rebuildOnFrame >= 0 && Time.frameCount >= rebuildOnFrame)
+        {
+            rebuildOnFrame = -1;
+            BuildGrid();
+            timer = 0f;   // and redo the directions right away
+        }
+
         timer -= Time.deltaTime;
         if (timer > 0f) return;
         timer = updateInterval;
@@ -108,6 +117,14 @@ public class FlowField : MonoBehaviour
 
         Physics2D.SyncTransforms();
         Vector2 box = Vector2.one * blockCheckSize;
+
+        // Locked buyable doors block too. They stay off the Walls layer because their
+        // big "press interact" trigger would block everything around them; only their solid part counts.
+        List<Collider2D> doorBlockers = new List<Collider2D>();
+        foreach (Door_Purchase_Script door in FindObjectsByType<Door_Purchase_Script>(FindObjectsSortMode.None))
+            foreach (Collider2D col in door.GetComponents<Collider2D>())
+                if (!col.isTrigger && col.enabled) doorBlockers.Add(col);
+        Vector2 half = box * 0.5f;
         int open = 0;
         for (int y = 0; y < height; y++)
         {
@@ -115,12 +132,34 @@ public class FlowField : MonoBehaviour
             {
                 Vector2 center = LocalToWorld(x, y);
                 bool floor = floorTilemap.HasTile(floorTilemap.WorldToCell(center));
-                bool blocked = floor && Physics2D.OverlapBox(center, box, 0f, blockerLayers) != null;
+                bool blocked = floor && (Physics2D.OverlapBox(center, box, 0f, blockerLayers) != null
+                                         || HitsDoor(doorBlockers, center, half));
                 walkable[x + y * width] = floor && !blocked;
                 if (walkable[x + y * width]) open++;
             }
         }
         Debug.Log($"[FlowField:{fieldId}] Grid {width}x{height} ({cellSize:0.##}u cells), {open} walkable");
+    }
+
+    private static bool HitsDoor(List<Collider2D> doors, Vector2 c, Vector2 half)
+    {
+        foreach (Collider2D d in doors)
+        {
+            if (d == null) continue;
+            if (d.OverlapPoint(c) ||
+                d.OverlapPoint(c + new Vector2(half.x, half.y)) || d.OverlapPoint(c + new Vector2(-half.x, half.y)) ||
+                d.OverlapPoint(c + new Vector2(half.x, -half.y)) || d.OverlapPoint(c + new Vector2(-half.x, -half.y)))
+                return true;
+        }
+        return false;
+    }
+
+    // Call after opening a door / turning on the power. Waits a frame because
+    // Destroy() only really removes the collider at the end of the current frame.
+    public static void RebuildAllNextFrame()
+    {
+        foreach (FlowField f in fields.Values)
+            if (f != null) f.rebuildOnFrame = Time.frameCount + 1;
     }
 
     // ---------- Field (directions) ----------
@@ -183,6 +222,14 @@ public class FlowField : MonoBehaviour
         if (n < 0) return Vector2.zero;
         Vector2 toNext = LocalToWorld(n % width, n / width) - worldPos;
         return toNext.sqrMagnitude > 0.0001f ? toNext.normalized : Vector2.zero;
+    }
+
+    // Can an enemy standing here walk to the player? (False behind locked doors / sealed off areas.)
+    public bool CanReachTarget(Vector2 worldPos)
+    {
+        if (!IsBuilt) return true;   // no grid yet: don't block spawning
+        if (!WorldToLocal(worldPos, out int x, out int y)) return false;
+        return dist[x + y * width] >= 0;
     }
 
     // ---------- Helpers ----------

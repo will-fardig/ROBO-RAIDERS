@@ -36,6 +36,11 @@ public class Spaceman : MonoBehaviour
     [Header("Death")]
     [Tooltip("On: reload the scene at 0 HP (normal play). Off: just fire Died and wait for ResetPlayer() (used for training).")]
     public bool reloadSceneOnDeath = true;
+    [Tooltip("Seconds between dying and going back to the main menu.")]
+    [SerializeField] private float deathToMenuDelay = 3f;
+    [SerializeField] private Color deathColor = new Color(1f, 0.3f, 0.3f);   // same red as enemy hits
+    [Tooltip("How much of the delay at the end is spent fading out.")]
+    [SerializeField] private float deathFadeTime = 0.8f;
 
     // Anything that wants to know about the player's health listens to these
     // (GameStats for rewards, TrainingManager for ending episodes).
@@ -1225,18 +1230,25 @@ public class Spaceman : MonoBehaviour
     // --- PERK PURCHASE SYSTEM ---
     public void TryBuyPerk(soda_script perkMachine, string perkName, int perkID, int cost)
     {
-        // 1. Check if the player already owns this specific perk
-        if (PERKS_ORDER.ContainsValue(perkName))
-        {
-            GameLog.Log($"You already own {perkName}!");
-            return;
-        }
+        // The Modding Machine (5) and Comeback Cola (4) don't take a perk slot:
+        // Cola has its own 3-buy limit, and the Modding Machine can be used on every gun.
+        bool takesSlot = perkID != 4 && perkID != 5;
 
-        // 2. Check max perk limit (4-perk limit)
-        if (perk_count >= max_perk_count)
+        if (takesSlot)
         {
-            GameLog.Log("Maximum perk limit reached (4/4)!");
-            return;
+            // 1. Check if the player already owns this specific perk
+            if (PERKS_ORDER.ContainsValue(perkName))
+            {
+                GameLog.Log($"You already own {perkName}!");
+                return;
+            }
+
+            // 2. Check max perk limit (4-perk limit)
+            if (perk_count >= max_perk_count)
+            {
+                GameLog.Log("Maximum perk limit reached (4/4)!");
+                return;
+            }
         }
 
         // 3. Check if player has enough scrap
@@ -1245,16 +1257,22 @@ public class Spaceman : MonoBehaviour
             GameLog.Log($"Not enough scrap! Need {cost}, but you only have {scrap}.");
             return;
         }
-        // 5. Register the perk in tracking structures
-        if (perkID != 5 || perkID !=4) //unless it is pack a punch, it will be added to the perks order dictionary
+
+        // 4. Pay. The Modding Machine charges in soda_script instead,
+        //    and only if the gun in your hand can actually be modded.
+        if (perkID != 5)
         {
-            // 4. Successful purchase! Deduct scrap and update UI
             scrap -= cost;
             if (scrapUI != null) scrapUI.UpdateScrap(scrap);
+        }
+
+        // 5. Real perks take up a slot
+        if (takesSlot)
+        {
             PERKS_ORDER.Add(perk_count, perkName);
             perk_count++;
-            // 6. Tell the machine to apply its unique perk effect to the player
         }
+
         // 6. Tell the machine to apply its unique perk effect to the player
         perkMachine.ApplyEffect(this);
 
@@ -1351,7 +1369,30 @@ public class Spaceman : MonoBehaviour
     }
     private void GameOver()
     {
-        Debug.Log("Game Over! Restarting run...");
-        SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
+        Debug.Log("Game Over! Back to the main menu...");
+        StartCoroutine(BackToMenuRoutine());
+    }
+
+    private IEnumerator BackToMenuRoutine()
+    {
+        // Turn red and freeze in place
+        SpriteRenderer[] sprites = GetComponentsInChildren<SpriteRenderer>();
+        foreach (SpriteRenderer s in sprites) s.color = deathColor;
+        if (anim != null) anim.speed = 0f;
+
+        // Hold the red for a moment, then fade out over the rest of the delay
+        float fade = Mathf.Clamp(deathFadeTime, 0f, deathToMenuDelay);
+        yield return new WaitForSecondsRealtime(deathToMenuDelay - fade);
+
+        for (float t = 0f; t < fade; t += Time.unscaledDeltaTime)
+        {
+            float a = 1f - t / fade;
+            foreach (SpriteRenderer s in sprites)
+                if (s != null) s.color = new Color(deathColor.r, deathColor.g, deathColor.b, a);
+            yield return null;
+        }
+
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(0);   // build index 0 = MainMenu
     }
 }
