@@ -53,6 +53,11 @@ public class WaveManager : MonoBehaviour
     private float timer;
     private float waveStartTime;
 
+    [Header("Big enemies")]
+    [Tooltip("Which entry in the Spawn Director's Enemy Prefabs list is the big enemy.")]
+    [SerializeField] private int bigEnemyType = 1;
+    private int bigQuota, bigSpawned, lastChosenType;
+
     private void Awake()
     {
         if (director == null) director = FindFirstObjectByType<EnemySpawnDirector>();
@@ -124,6 +129,8 @@ public class WaveManager : MonoBehaviour
         currentWave = wave;
         currentParams = config.Evaluate(wave);
         leftToSpawn = currentParams.enemyCount;
+        bigQuota = Mathf.RoundToInt(currentParams.enemyCount * currentParams.bigEnemyShare);
+        bigSpawned = 0;
         timer = 0f;  // first group right away
         waveStartTime = Time.time;
         state = State.Spawning;
@@ -168,8 +175,24 @@ public class WaveManager : MonoBehaviour
     public void ReportAgentSpawn(int spawned)
     {
         leftToSpawn -= spawned;
+        if (lastChosenType == bigEnemyType) bigSpawned += spawned;
     }
-    
+
+    // Makes sure the wave's share of big enemies shows up, whatever was suggested.
+    // Spread out: the chance rises as the wave runs short on big ones.
+    public int ChooseEnemyType(int suggested)
+    {
+        int type = suggested;
+        if (director != null && bigEnemyType < director.EnemyTypeCount && suggested != bigEnemyType)
+        {
+            int bigLeft = bigQuota - bigSpawned;
+            if (bigLeft > 0 && Random.value < (float)bigLeft / Mathf.Max(1, leftToSpawn))
+                type = bigEnemyType;
+        }
+        lastChosenType = type;
+        return type;
+    }
+
     // --- Spawning ---
     private bool TrySpawnGroup()
     {
@@ -192,9 +215,10 @@ public class WaveManager : MonoBehaviour
             ? EnemySpawnDirector.Formation.Single
             : (EnemySpawnDirector.Formation)Random.Range(1, director.FormationCount);
 
-        int type = Random.Range(0, director.EnemyTypeCount);   // equal odds for now
+        int type = ChooseEnemyType(0);   // normal runner unless the wave needs a big one
         int spawned = director.SpawnGroup(point, type, formation, size);
         leftToSpawn -= spawned;
+        if (type == bigEnemyType) bigSpawned += spawned;
         return spawned > 0;
     }
 

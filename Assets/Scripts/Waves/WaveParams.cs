@@ -11,6 +11,7 @@ public class WaveParams
     public int groupSizeMin = 1;
     public int groupSizeMax = 3;
     public int maxAlive = 12;          // cap on enemies alive at once
+    public float bigEnemyShare = 0f;
 
     // Enemy modifiers (1 = normal)
     public float healthMultiplier = 1f;

@@ -271,7 +271,7 @@ public class SpawnDirectorAgent : Agent
         int point = d[PointBranch];
         if (point == director.WaitAction) return;   // chose to hold off this time
 
-        int type = d[TypeBranch];
+        int type = waveManager.ChooseEnemyType(d[TypeBranch]);
         int formation = d[FormationBranch];
         int sizeIndex = Mathf.Min(d[SizeBranch], pendingMax - 1);   // index 0 = 1 enemy
 

@@ -52,6 +52,7 @@ public class WaveConfig : ScriptableObject
     public ScalingStat groupSizeMin = new ScalingStat(1f, 1f, 8f);
     public ScalingStat groupSizeMax = new ScalingStat(3f, 1f, 8f);
     public ScalingStat maxAlive = new ScalingStat(12f, 1f, 40f);
+    public ScalingStat bigEnemyShare = new ScalingStat(0, 0f, 1f);
 
     [Header("Enemy Modifiers")]
     public ScalingStat healthMultiplier = new ScalingStat(1f, 0.1f, 20f);
@@ -72,6 +73,7 @@ public class WaveConfig : ScriptableObject
             groupSizeMin = groupSizeMin.EvaluateInt(wave),
             groupSizeMax = groupSizeMax.EvaluateInt(wave),
             maxAlive = maxAlive.EvaluateInt(wave),
+            bigEnemyShare = bigEnemyShare.Evaluate(wave),
             healthMultiplier = healthMultiplier.Evaluate(wave),
             speedMultiplier = speedMultiplier.Evaluate(wave),
             damageMultiplier = damageMultiplier.Evaluate(wave),
