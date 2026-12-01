@@ -6652,7 +6652,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 7.0625
+  orthographic size: 10.734375
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -152088,7 +152088,7 @@ MonoBehaviour:
   - {fileID: 2181836984580440452, guid: 9a4e93ed3dd002c4198fce208f59d613, type: 3}
   - {fileID: 6842890032859633002, guid: 72cb7ec210d43934f8bbbb6972c95bdd, type: 3}
   enemyCosts: 0100000002000000
-  groundTilemap: {fileID: 0}
+  groundTilemap: {fileID: 936010844}
   columns: 8
   rows: 6
   edgePadding: 1
@@ -152808,6 +152808,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 987813270}
     m_Modifications:
+    - target: {fileID: 5654275391856239836, guid: 2087db1be66276d44b69d92c706e6b18, type: 3}
+      propertyPath: scrapCost
+      value: 2000
+      objectReference: {fileID: 0}
     - target: {fileID: 6576479957684720889, guid: 2087db1be66276d44b69d92c706e6b18, type: 3}
       propertyPath: m_LocalScale.x
       value: 1.2184005
@@ -153955,6 +153959,18 @@ PrefabInstance:
     - target: {fileID: 3631180959819105115, guid: dcb05028260c75947ad5f37088923901, type: 3}
       propertyPath: m_Name
       value: Power_Doors
+      objectReference: {fileID: 0}
+    - target: {fileID: 3631180959819105115, guid: dcb05028260c75947ad5f37088923901, type: 3}
+      propertyPath: m_Layer
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: 9168287618468213965, guid: dcb05028260c75947ad5f37088923901, type: 3}
+      propertyPath: m_SortingLayer
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 9168287618468213965, guid: dcb05028260c75947ad5f37088923901, type: 3}
+      propertyPath: m_SortingLayerID
+      value: -268241261
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
