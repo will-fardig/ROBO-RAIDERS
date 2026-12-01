@@ -77,14 +77,14 @@ public class soda_script : MonoBehaviour
             else
             {
                 GameLog.Log("Can only buy comeback cola 3 times");
-                spaceman.scrap += 500;
+                spaceman.AddScrap(sodaCost);   // refund, and update the counter
             }
         }
         if (perkID == 5)
         {
             if (spaceman.prime_wpn_id != -1 && spaceman.wpn_prime_upgraded==false)
             {
-                spaceman.scrap -= sodaCost; // Deduct the cost of the perk from the player's scrap
+                spaceman.AddScrap(-sodaCost);   // pay, and update the counter
                 modWeaponScript.ApplyWeaponMod(spaceman);
                 GameLog.Log($"Successfully purchased your weapon using {perkName}!");
             }
