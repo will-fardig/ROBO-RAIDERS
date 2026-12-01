@@ -23,8 +23,11 @@ public class Spaceman : MonoBehaviour
     [SerializeField] private float knockbackDuration = 0.15f;
 
     [Header("Health & Survival")]
-    [SerializeField] public int maxLives = 25;
-    [SerializeField] public int lives = 20;
+    [SerializeField] public int maxLives;
+    [SerializeField] public int lives;
+    [SerializeField] public int regen_amount;
+    [SerializeField] public float regen_time_delay = 0.1f;       // Time in seconds between shots (lower = faster)
+    [SerializeField] public float nextRegenTime = 0f;
     public int Lives { get => lives; private set => lives = value; }
     public int MaxLives => maxLives;
 
@@ -79,6 +82,9 @@ public class Spaceman : MonoBehaviour
     [SerializeField] public int perk_count = 0;
     [SerializeField] public int max_perk_count = 4;
     [SerializeField] public Dictionary<int, string> PERKS_ORDER = new Dictionary<int, string>();
+    [SerializeField] public int comeback_cola_count;
+    [SerializeField] public int comeback_cola_max_count;
+    [SerializeField] public bool has_comeback_cola;
     public int Scrap => scrap;
     //weapon stats
     [Header("Primary Weapon Stats")]
@@ -93,7 +99,7 @@ public class Spaceman : MonoBehaviour
     [SerializeField] public int prime_wpn_reserve_max = 80;
     [SerializeField] public int prime_wpn_reserve = 32;
     [SerializeField] public int prime_wpn_damage = 4;
-    [SerializeField] private float prime_wpn_reloadTime = 2.0f;
+    [SerializeField] public float prime_wpn_reloadTime = 2.0f;
     [SerializeField] public int wpn_damage_multiplier = 1;
     [SerializeField] public float prime_fireRate = 0.1f;       // Time in seconds between shots (lower = faster)
     [SerializeField] public float nextFireTime = 0f;
@@ -103,7 +109,7 @@ public class Spaceman : MonoBehaviour
     [SerializeField] public float prime_bulletSize = 1f;        // 1 = bullet prefab's normal size
     [SerializeField] public float prime_spread = 0f;            // total cone in degrees (0 = laser accurate)
     [SerializeField] public int prime_pellets = 1;              // bullets per shot (shotguns > 1)
-    [SerializeField] public int prime_pierce = 0;               // extra enemies each bullet passes through
+    [SerializeField] public int prime_pierce = 0;// extra enemies each bullet passes through
     [Header("Weapon Stats")]
     //weapon 1
     [SerializeField] public int wpn1_id = 0;
@@ -205,9 +211,15 @@ public class Spaceman : MonoBehaviour
     private const string EnemyTag = "Enemy";
     private const string AppleTag = "Apple";
     // Store a reference to the PowerPop currently in range
-    private power_pop_script currentPowerPop;
+    private soda_script currentSoda;
     //Check if the player is in range of a wall buy LOCATION
     private wallbuy_script currentWallBuy;
+    //Check if the player is in range of a mystery box
+    private Mysterybox_script currentMysteryBox;
+    //Check if the player is in range of a door
+    private Door_Purchase_Script currentDoorBuy;
+    //Check for Power Switch
+    private PowerSwitch_Script currentPowerSwitch;
 
     // for resets
     private Vector3 startPosition;
@@ -220,7 +232,6 @@ public class Spaceman : MonoBehaviour
         nameof(botSpeedScale), nameof(botAimError), nameof(edgeMargin), nameof(scanInterval),
         nameof(hasBounds),
     };
-
     private void Awake()
     {
         Application.targetFrameRate = -1;
@@ -247,6 +258,9 @@ public class Spaceman : MonoBehaviour
             mapBounds = CamFollow.GetTilemapWorldBounds(boundsTilemap);
             hasBounds = true;
         }
+        //next regen time
+        nextRegenTime = Time.time+regen_time_delay;
+        scrapUI?.UpdateScrap(scrap);
         InitializeWeapons();
         CaptureStartState();
     }
@@ -292,6 +306,15 @@ public class Spaceman : MonoBehaviour
     {
         if (isDead) return;   // waiting for a scene reload or a training reset
 
+        if (Time.time > nextRegenTime && Lives < maxLives)//regen
+        {
+            lives += regen_amount;
+            if (lives >= maxLives)
+            {
+                lives = maxLives;
+            }
+            nextRegenTime = Time.time + regen_time_delay;
+        }
         if (!autoMode)
         {
             // Just switched back to manual: stop the leftover auto movement
@@ -327,6 +350,7 @@ public class Spaceman : MonoBehaviour
         {
             autoAimDirection = moveInput.normalized;
         }
+        //update fire rate
         if (Time.time >= nextFireTime)
         {
             AutoShoot();
@@ -904,10 +928,19 @@ public class Spaceman : MonoBehaviour
         GameLog.Log($"Player took damage! Remaining Lives: {lives}");
         Damaged?.Invoke(hpLost, attackerPosition);
 
-        if (lives <= 0)
+        if (lives <= 0 && has_comeback_cola==false)
         {
             Die();
             return;
+        }
+        if (lives <= 0 && has_comeback_cola == true) //quick revive effect
+        {
+            PERKS_ORDER.Clear();
+            perk_count = 0;
+            has_comeback_cola = false;
+            regen_time_delay = 5f;
+            Lives = 20;
+            maxLives = 20;
         }
 
         if (hitCoroutine != null) StopCoroutine(hitCoroutine);
@@ -1058,8 +1091,13 @@ public class Spaceman : MonoBehaviour
         PERKS_ORDER.Clear();
         InitializeWeapons();
 
-        currentPowerPop = null;
+        
+        
+        currentSoda = null;
         currentWallBuy = null;
+        currentMysteryBox = null;
+        currentDoorBuy = null;
+        currentPowerSwitch = null;
         lastContactHit.Clear();
         autoTarget = null;
         autoEnemies = new GameObject[0];
@@ -1083,17 +1121,17 @@ public class Spaceman : MonoBehaviour
 
     //SODAS
     // Called by the power-up when you walk into its radius
-    public void RegisterPerks(power_pop_script powerPop)
+    public void RegisterPerks(soda_script soda)
     {
-        currentPowerPop = powerPop;
+        currentSoda = soda;
     }
 
     // Called by the power-up when you walk away
-    public void UnregisterPerks(power_pop_script powerPop)
+    public void UnregisterPerks(soda_script soda)
     {
-        if (currentPowerPop == powerPop)
+        if (currentSoda == soda)
         {
-            currentPowerPop = null;
+            currentSoda = null;
         }
     }
 
@@ -1109,19 +1147,74 @@ public class Spaceman : MonoBehaviour
             currentWallBuy = null;
         }
     }
+    //REGISTER MYSTERY BOX LOCATION
+    public void RegisterMysteryBox(Mysterybox_script mysterybox)
+    {
+        currentMysteryBox = mysterybox;
+    }
+
+    public void UnregisterMysteryBox(Mysterybox_script mysterybox)
+    {
+        if (currentMysteryBox == mysterybox)
+        {
+            currentMysteryBox = null;
+        }
+    }
+    //REGISTER DOORS:
+    public void RegisterDoor(Door_Purchase_Script door_purchase_script)
+    {
+        currentDoorBuy = door_purchase_script;
+    }
+
+    public void UnregisterDoor(Door_Purchase_Script door_purchase_script)
+    {
+        if (currentDoorBuy == door_purchase_script)
+        {
+            currentDoorBuy = null;
+        }
+    }
+
+    //REGISTER Power Switch:
+    public void RegisterPowerSwitch(PowerSwitch_Script powerswitch_script)
+    {
+        currentPowerSwitch = powerswitch_script;
+    }
+
+    public void UnregisterPowerSwitch(PowerSwitch_Script powerswitch_script)
+    {
+        if (currentPowerSwitch == powerswitch_script)
+        {
+            currentPowerSwitch = null;
+        }
+    }
 
     // Called automatically when you hit your Interact input
     public void OnInteract(InputValue value)
     {
         if (value.isPressed)
         {
-            if (currentPowerPop != null)
+            if (currentSoda != null)
             {
-                TryBuyPerk(currentPowerPop, "Power Pop", currentPowerPop.powerPopCost); // Example perk name and cost
+                TryBuyPerk(currentSoda,currentSoda.perkName,currentSoda.perkID,currentSoda.sodaCost); // Example perk name and cost
             }
-            else if (currentWallBuy != null)
+            if (currentWallBuy != null)
             {
                 currentWallBuy.Interact();
+            }
+            if (currentMysteryBox != null)
+            {
+                currentMysteryBox.Interact();
+            }
+            if (currentDoorBuy != null)
+            {
+                currentDoorBuy.Interact();
+                //update scrapUI
+                scrapUI.UpdateScrap(scrap);
+            }
+            if(currentPowerSwitch != null)
+            {
+                currentPowerSwitch.TurnOnPower();
+
             }
             else
             {
@@ -1130,7 +1223,7 @@ public class Spaceman : MonoBehaviour
         }
     }
     // --- PERK PURCHASE SYSTEM ---
-    public void TryBuyPerk(power_pop_script perkMachine, string perkName, int cost)
+    public void TryBuyPerk(soda_script perkMachine, string perkName, int perkID, int cost)
     {
         // 1. Check if the player already owns this specific perk
         if (PERKS_ORDER.ContainsValue(perkName))
@@ -1152,15 +1245,16 @@ public class Spaceman : MonoBehaviour
             GameLog.Log($"Not enough scrap! Need {cost}, but you only have {scrap}.");
             return;
         }
-
-        // 4. Successful purchase! Deduct scrap and update UI
-        scrap -= cost;
-        if (scrapUI != null) scrapUI.UpdateScrap(scrap);
-
         // 5. Register the perk in tracking structures
-        PERKS_ORDER.Add(perk_count, perkName);
-        perk_count++;
-
+        if (perkID != 5 || perkID !=4) //unless it is pack a punch, it will be added to the perks order dictionary
+        {
+            // 4. Successful purchase! Deduct scrap and update UI
+            scrap -= cost;
+            if (scrapUI != null) scrapUI.UpdateScrap(scrap);
+            PERKS_ORDER.Add(perk_count, perkName);
+            perk_count++;
+            // 6. Tell the machine to apply its unique perk effect to the player
+        }
         // 6. Tell the machine to apply its unique perk effect to the player
         perkMachine.ApplyEffect(this);
 
@@ -1210,6 +1304,30 @@ public class Spaceman : MonoBehaviour
         GameLog.Log("STEP 2: ApplyWeapon finished");
 
         GameLog.Log($"Wall buy successful! Scrap left: {scrap}");
+    }
+
+    //BUY MYSTERY BOX
+    public void TryBuyMysteryBox(Mysterybox_script mysterybox, int cost, int weaponId)
+    {
+        // Check if player has enough scrap
+        if (scrap < cost)
+        {
+            Debug.Log($"Not enough scrap! Need {cost}, but you have {scrap}.");
+            return;
+        }
+
+        // Purchase.
+        scrap -= cost;
+
+        if (scrapUI != null)
+            scrapUI.UpdateScrap(scrap);
+
+        Debug.Log("Mystery Box purchased! Starting weapon roll.");
+
+        // Start the Mystery Box weapon roll
+        mysterybox.UseMysteryBox(this);
+
+        Debug.Log($"Mystery Box purchase successful! Scrap left: {scrap}");
     }
 
     // Call this from Mule Kick's ApplyEffect when purchased

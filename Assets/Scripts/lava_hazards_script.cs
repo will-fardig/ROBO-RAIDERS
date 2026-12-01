@@ -3,6 +3,7 @@ using UnityEngine.Tilemaps;
 
 public class lava_hazards_script : MonoBehaviour
 {
+
     private Tilemap hazardTilemap;
     [SerializeField] private Spaceman _spaceman;
 
