@@ -5117,7 +5117,7 @@ GameObject:
   - component: {fileID: 211030628}
   - component: {fileID: 211030630}
   - component: {fileID: 211030631}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lava_Hazards
   m_TagString: Lava_Hazards
   m_Icon: {fileID: 0}
@@ -7270,7 +7270,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10.734375
+  orthographic size: 9.65625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -152804,7 +152804,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1352883779}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Firepoint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -153005,7 +153005,7 @@ GameObject:
   - component: {fileID: 1392688782}
   - component: {fileID: 1392688783}
   - component: {fileID: 1392688784}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Spaceman_1
   m_TagString: Player
   m_Icon: {fileID: 0}
@@ -153457,7 +153457,8 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 2181836984580440452, guid: 9a4e93ed3dd002c4198fce208f59d613, type: 3}
   - {fileID: 6842890032859633002, guid: 72cb7ec210d43934f8bbbb6972c95bdd, type: 3}
-  enemyCosts: 0100000002000000
+  - {fileID: 2181836984580440452, guid: 0def9f84628cd1c44aa658b7ae194337, type: 3}
+  enemyCosts: 010000000400000002000000
   groundTilemap: {fileID: 936010844}
   columns: 8
   rows: 6
@@ -153523,11 +153524,13 @@ MonoBehaviour:
     groupSizeMin: 1
     groupSizeMax: 3
     maxAlive: 12
+    bigEnemyShare: 0
     healthMultiplier: 1
     speedMultiplier: 1
     damageMultiplier: 1
     scrapMultiplier: 1
     intermission: 8
+  bigEnemyType: 1
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
@@ -155507,7 +155510,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3631180959819105115, guid: dcb05028260c75947ad5f37088923901, type: 3}
       propertyPath: m_Layer
-      value: 6
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 9168287618468213965, guid: dcb05028260c75947ad5f37088923901, type: 3}
       propertyPath: m_SortingLayer
