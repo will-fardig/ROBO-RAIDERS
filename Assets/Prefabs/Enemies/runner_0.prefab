@@ -198,6 +198,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyChase
   huntPlayer: 0
   directChaseRange: 1.5
+  flowFieldId: default
   moveSpeed: 3
   acceleration: 20
   detectionRange: 100
@@ -223,7 +224,7 @@ MonoBehaviour:
   stunDuration: 0.15
   knockbackDrag: 40
   scrapPrefab: {fileID: 8095105526031272961, guid: 6186bf94d05c9a845a6cb6bf01474bb4, type: 3}
-  scrapDropCount: 5
+  scrapDropCount: 2
   scatterRadius: 0.5
 --- !u!114 &-8664061634082342905
 MonoBehaviour:

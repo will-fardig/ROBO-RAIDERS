@@ -5117,7 +5117,7 @@ GameObject:
   - component: {fileID: 211030628}
   - component: {fileID: 211030630}
   - component: {fileID: 211030631}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Lava_Hazards
   m_TagString: Lava_Hazards
   m_Icon: {fileID: 0}
@@ -7270,7 +7270,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-  orthographic size: 10.734375
+  orthographic size: 9.65625
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -153111,6 +153111,9 @@ MonoBehaviour:
   regen_time_delay: 5
   nextRegenTime: 0
   reloadSceneOnDeath: 1
+  deathToMenuDelay: 3
+  deathColor: {r: 1, g: 0.3, b: 0.3, a: 1}
+  deathFadeTime: 0.8
   contactDamageInterval: 0.75
   flashDuration: 0.5
   knockbackForce: 6
@@ -153457,7 +153460,8 @@ MonoBehaviour:
   enemyPrefabs:
   - {fileID: 2181836984580440452, guid: 9a4e93ed3dd002c4198fce208f59d613, type: 3}
   - {fileID: 6842890032859633002, guid: 72cb7ec210d43934f8bbbb6972c95bdd, type: 3}
-  enemyCosts: 0100000002000000
+  - {fileID: 2181836984580440452, guid: 0def9f84628cd1c44aa658b7ae194337, type: 3}
+  enemyCosts: 010000000400000002000000
   groundTilemap: {fileID: 936010844}
   columns: 8
   rows: 6
