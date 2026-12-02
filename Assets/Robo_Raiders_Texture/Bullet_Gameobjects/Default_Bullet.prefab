@@ -154,6 +154,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2e8565c91924ede49b28731efc855d6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  spriteRenderer: {fileID: 3765358875271141500}
+  baseSprite: {fileID: -2346302928887187388, guid: 15343955d5f985246af16e0563b0cc78, type: 3}
+  upgradedSprite: {fileID: 2423109487346269992, guid: f6ecbe180ba975442a1f24b11dc6c6b0, type: 3}
+  crossraySprite: {fileID: 2740067347955857516, guid: 88d4bafad04d58744bbd69440ecafc41, type: 3}
+  upgraded_crossraySprite: {fileID: -8729264934656503385, guid: 0734f94d9d4cecb4fae3189165061961, type: 3}
   _speed: 7
   _lifetime: 3
   wallLayers:
