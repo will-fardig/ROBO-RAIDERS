@@ -274,6 +274,7 @@ public class SpawnDirectorAgent : Agent
         int type = waveManager.ChooseEnemyType(d[TypeBranch]);
         int formation = d[FormationBranch];
         int sizeIndex = Mathf.Min(d[SizeBranch], pendingMax - 1);   // index 0 = 1 enemy
+        sizeIndex = waveManager.MaxGroupFor(type, sizeIndex + 1) - 1;   // darts alone, bigs within quota
 
         int spawned = director.ExecuteAction(point, type, formation, sizeIndex);
         if (spawned == 0) AddReward(failedSpawnPenalty);
