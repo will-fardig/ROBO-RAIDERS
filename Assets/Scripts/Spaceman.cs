@@ -225,6 +225,8 @@ public class Spaceman : MonoBehaviour
     private Door_Purchase_Script currentDoorBuy;
     //Check for Power Switch
     private PowerSwitch_Script currentPowerSwitch;
+    //check for barrier 
+    private Buildable_Barrier currentBarrier;
 
     // for resets
     private Vector3 startPosition;
@@ -1193,6 +1195,20 @@ public class Spaceman : MonoBehaviour
         }
     }
 
+    //REGISTER Barrier
+    public void RegisterBarrier(Buildable_Barrier barrier)
+    {
+        currentBarrier = barrier;
+    }
+
+    public void UnregisterBarrier(Buildable_Barrier barrier)
+    {
+        if (currentBarrier == barrier)
+        {
+            currentBarrier = null;
+        }
+    }
+
     // Called automatically when you hit your Interact input
     public void OnInteract(InputValue value)
     {
@@ -1219,6 +1235,11 @@ public class Spaceman : MonoBehaviour
             if(currentPowerSwitch != null)
             {
                 currentPowerSwitch.TurnOnPower();
+
+            }
+            if (currentBarrier != null) //repair barrier
+            {
+                currentBarrier.TryRepairBarrier(this);
 
             }
             else
