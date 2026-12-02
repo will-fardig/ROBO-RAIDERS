@@ -6539,9 +6539,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -6969,9 +6973,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -7142,9 +7150,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -7564,9 +7576,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -152645,9 +152661,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -153080,9 +153100,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -153573,7 +153597,7 @@ MonoBehaviour:
   muzzleDistance: 0.6
   muzzleHeight: 0
   boundsTilemap: {fileID: 936010844}
-  scrap: 0
+  scrap: 250
   scrapUI: {fileID: 1551344832}
   point_multiplier: 1
   perk_count: 0
@@ -154402,9 +154426,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
@@ -155902,9 +155930,13 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: scrapPerRepair
-      value: 20
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
