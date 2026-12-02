@@ -107,7 +107,7 @@ public class SpawnDirectorAgent : Agent
 
         BehaviorParameters bp = GetComponent<BehaviorParameters>();
         int obs = 3 + 3 * director.PointCount + ExtraObservations;
-        int[] branches = { director.PointChoiceCount, director.EnemyTypeCount, director.FormationCount, director.MaxGroupSize };
+        int[] branches = { director.PointChoiceCount, 2, director.FormationCount, director.MaxGroupSize };
 
         bool ok = bp.BrainParameters.VectorObservationSize == obs;
         int[] actual = bp.BrainParameters.ActionSpec.BranchSizes;
@@ -278,6 +278,7 @@ public class SpawnDirectorAgent : Agent
         int spawned = director.ExecuteAction(point, type, formation, sizeIndex);
         if (spawned == 0) AddReward(failedSpawnPenalty);
         waveManager.ReportAgentSpawn(spawned);
+        //GameLog.Log($"[SpawnAgent] AI spawned {spawned} of type {type}");
     }
 
     // Random choices for running without trained model
