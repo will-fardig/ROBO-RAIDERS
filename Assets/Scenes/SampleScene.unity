@@ -7461,11 +7461,7 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
-<<<<<<< HEAD
   orthographic size: 5.8984375
-=======
-  orthographic size: 6.859375
->>>>>>> 7793fd5c57d911ddf8e15a178562d83116cc744a
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -153941,12 +153937,8 @@ MonoBehaviour:
     intermission: 8
   bigEnemyType: 1
   dartType: 2
-<<<<<<< HEAD
   dartChance: 0.4
   dartMaxGroup: 2
-=======
-  dartChance: 0.2
->>>>>>> 7793fd5c57d911ddf8e15a178562d83116cc744a
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
