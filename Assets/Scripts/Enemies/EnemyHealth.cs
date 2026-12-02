@@ -67,6 +67,8 @@ public class EnemyHealth : MonoBehaviour
             return true;
         }
 
+        AudioManager.PlayEnemyHit();
+
         if (rb != null && knockbackSpeed > 0f)
         {
             rb.linearVelocity = hitDirection.normalized * knockbackSpeed;
@@ -93,6 +95,7 @@ public class EnemyHealth : MonoBehaviour
         if (dead) return;   // two bullets on the same frame can't kill it twice
         dead = true;
         Died?.Invoke(gameObject);
+        AudioManager.PlayEnemyDie();
 
         CamFollow.Shake(0.12f, 0.1f);
         if (scrapPrefab != null)
