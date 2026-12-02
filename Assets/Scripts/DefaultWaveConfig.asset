@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
   enemyCount:
     mode: 1
-    baseValue: 20
+    baseValue: 12
     perWave: 8
     curve:
       serializedVersion: 2
@@ -134,8 +134,8 @@ MonoBehaviour:
     max: 12
   maxAlive:
     mode: 1
-    baseValue: 20
-    perWave: 8
+    baseValue: 8
+    perWave: 4
     curve:
       serializedVersion: 2
       m_Curve:

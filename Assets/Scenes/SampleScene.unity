@@ -5117,7 +5117,7 @@ GameObject:
   - component: {fileID: 211030628}
   - component: {fileID: 211030630}
   - component: {fileID: 211030631}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Lava_Hazards
   m_TagString: Lava_Hazards
   m_Icon: {fileID: 0}
@@ -6539,6 +6539,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -19.48
@@ -6585,7 +6597,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -6961,6 +6973,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 43.51488
@@ -7007,7 +7031,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -7126,6 +7150,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 18.45
@@ -7172,7 +7208,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y
@@ -7540,6 +7576,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 20.55
@@ -7586,7 +7634,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y
@@ -152613,6 +152661,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -43.57
@@ -152659,7 +152719,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -153040,6 +153100,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.91
@@ -153086,7 +153158,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -153507,10 +153579,10 @@ MonoBehaviour:
   deceleration: 100
   turnBoost: 1.5
   knockbackDuration: 0.15
-  maxLives: 20
-  lives: 20
+  maxLives: 40
+  lives: 40
   regen_amount: 1
-  regen_time_delay: 5
+  regen_time_delay: 10
   nextRegenTime: 0
   reloadSceneOnDeath: 1
   deathToMenuDelay: 3
@@ -153525,7 +153597,7 @@ MonoBehaviour:
   muzzleDistance: 0.6
   muzzleHeight: 0
   boundsTilemap: {fileID: 936010844}
-  scrap: 50000
+  scrap: 250
   scrapUI: {fileID: 1551344832}
   point_multiplier: 1
   perk_count: 0
@@ -153868,14 +153940,14 @@ MonoBehaviour:
   columns: 8
   rows: 6
   edgePadding: 1
-  minDistFromPlayer: 5
+  minDistFromPlayer: 12
   maxEnemies: 40
   maxGroupSize: 8
   spacing: 0.8
   pointCooldown: 2
   obstacleLayer:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
   useBudget: 1
   budget: 10
   maxBudget: 30
@@ -153914,7 +153986,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: f1b87fae7f84f45d984994e4a931ca20, type: 2}
   director: {fileID: 0}
   spawnAgent: {fileID: 1985421049}
-  firstIntermission: 3
+  firstIntermission: 5
   adoptSceneEnemiesAsWave1: 1
   enemiesHuntPlayer: 1
   maxWaveSeconds: 180
@@ -153937,8 +154009,8 @@ MonoBehaviour:
     intermission: 8
   bigEnemyType: 1
   dartType: 2
-  dartChance: 0.4
-  dartMaxGroup: 2
+  dartChance: 0.1
+  dartMaxGroup: 3
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
@@ -154354,6 +154426,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -39.09
@@ -154400,7 +154484,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.x
@@ -154449,7 +154533,7 @@ MonoBehaviour:
   cellsPerTile: 2
   blockerLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
   blockCheckSize: 1.4
   target: {fileID: 0}
   updateInterval: 0.4
@@ -155091,7 +155175,7 @@ MonoBehaviour:
   cellsPerTile: 1
   blockerLayers:
     serializedVersion: 2
-    m_Bits: 64
+    m_Bits: 576
   blockCheckSize: 0.8
   target: {fileID: 0}
   updateInterval: 0.25
@@ -155846,6 +155930,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: -1287769650412565027, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: outlineColor.a
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: repairAmountPerTick
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
       value: -17.5
@@ -155892,7 +155988,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Layer
-      value: 7
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y

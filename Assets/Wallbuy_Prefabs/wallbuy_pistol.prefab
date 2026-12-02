@@ -157,6 +157,13 @@ MonoBehaviour:
   wpn_buy_id: 1
   wpn_buy_mag_max: 8
   wpn_buy_reserve_max: 96
-  wpn_buy_damage: 6
+  wpn_buy_damage: 10
   wpn_buy_reloadTime: 2
+  wpn_buy_fireRate: 0
+  wpn_buy_automatic: 0
+  wpn_buy_bulletSpeed: 8
+  wpn_buy_bulletSize: 1
+  wpn_buy_spread: 0
+  wpn_buy_pellets: 1
+  wpn_buy_pierce: 0
   wpn_buy_upgraded: 0

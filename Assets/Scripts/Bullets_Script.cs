@@ -91,8 +91,8 @@ public class Bullets_Script : MonoBehaviour
 
             float damage = _damage >= 0f ? _damage : _spaceman.prime_wpn_damage * _spaceman.wpn_damage_multiplier;
             bool killed = enemy.TakeHit(damage, transform.right);
-            // _spaceman.AddScrap(10 * _spaceman.wpn_damage_multiplier * _spaceman.point_multiplier);
-            // if (killed) _spaceman.AddScrap(100 * _spaceman.point_multiplier);
+            _spaceman.AddScrap(2 * _spaceman.wpn_damage_multiplier * _spaceman.point_multiplier);
+            if (killed) _spaceman.AddScrap(50 * _spaceman.point_multiplier);
 
             // Pierce: keep flying through to the next enemy
             if (_pierceLeft > 0)

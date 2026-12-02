@@ -145,7 +145,7 @@ MonoBehaviour:
   _value: 10
   bobHeight: 0.1
   bobSpeed: 3
-  magnetRange: 2.5
+  magnetRange: 5
   startSpeed: 2
   pullAcceleration: 25
   spawnDelay: 0.3

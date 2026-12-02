@@ -157,7 +157,7 @@ MonoBehaviour:
   wpn_buy_id: 6
   wpn_buy_mag_max: 40
   wpn_buy_reserve_max: 360
-  wpn_buy_damage: 15
+  wpn_buy_damage: 6
   wpn_buy_reloadTime: 4
   wpn_buy_fireRate: 0.1
   wpn_buy_automatic: 1
