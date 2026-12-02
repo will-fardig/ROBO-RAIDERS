@@ -41,7 +41,7 @@ public class soda_script : MonoBehaviour
     {
         if (perkID == 1) 
         {
-            spaceman.maxLives = 25;
+            spaceman.maxLives = 60;
             spaceman.lives = spaceman.maxLives; // Fill health to the new max
             GameLog.Log("Reach for PowerPop Tonight! Max lives increased.");
         }

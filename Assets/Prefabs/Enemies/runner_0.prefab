@@ -203,6 +203,8 @@ MonoBehaviour:
   acceleration: 20
   detectionRange: 100
   pauseAfterHit: 0.6
+  barrierDamage: 20
+  barrierAttackInterval: 0.8
   spriteFacesRight: 1
 --- !u!114 &-260455965545064450
 MonoBehaviour:
@@ -224,7 +226,7 @@ MonoBehaviour:
   stunDuration: 0.15
   knockbackDrag: 40
   scrapPrefab: {fileID: 8095105526031272961, guid: 6186bf94d05c9a845a6cb6bf01474bb4, type: 3}
-  scrapDropCount: 2
+  scrapDropCount: 5
   scatterRadius: 0.5
 --- !u!114 &-8664061634082342905
 MonoBehaviour:

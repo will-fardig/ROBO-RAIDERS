@@ -22,7 +22,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: -260455965545064450, guid: 9a4e93ed3dd002c4198fce208f59d613, type: 3}
       propertyPath: scrapDropCount
-      value: 10
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 357174042192865501, guid: 9a4e93ed3dd002c4198fce208f59d613, type: 3}
       propertyPath: m_Color.b
