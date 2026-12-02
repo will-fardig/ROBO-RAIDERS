@@ -26,6 +26,7 @@ public class SettingsManager : MonoBehaviour
     {
         PlayerPrefs.SetFloat(MusicKey, volume);
         PlayerPrefs.Save();
+        AudioManager.SetMusicVolume(volume);
 
         Debug.Log("Music Volume: " + volume);
     }
@@ -34,6 +35,7 @@ public class SettingsManager : MonoBehaviour
     {
         PlayerPrefs.SetFloat(SFXKey, volume);
         PlayerPrefs.Save();
+        AudioManager.SetSfxVolume(volume);
 
         Debug.Log("Sound Effects Volume: " + volume);
     }
