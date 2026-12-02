@@ -60,6 +60,16 @@ public class WaveManager : MonoBehaviour
     [SerializeField] private int dartType = 2;                        // NEW
     [Range(0,1)] [SerializeField] private float dartChance = 0.2f;    // NEW
 
+    [Tooltip("Darts never come in groups bigger than this.")]
+    [SerializeField] private int dartMaxGroup = 1;
+
+    public int MaxGroupFor(int type, int size)
+    {
+        if (type == dartType) return Mathf.Min(size, dartMaxGroup);
+        if (type == bigEnemyType) return Mathf.Min(size, Mathf.Max(1, bigQuota - bigSpawned));
+        return size;
+    }
+
     private void Awake()
     {
         if (director == null) director = FindFirstObjectByType<EnemySpawnDirector>();
@@ -214,11 +224,13 @@ public class WaveManager : MonoBehaviour
         int point = PickSpawnPoint();
         if (point < 0) return false;
 
+        int type = ChooseEnemyType(0);
+        size = MaxGroupFor(type, size);
+
         var formation = size == 1
             ? EnemySpawnDirector.Formation.Single
             : (EnemySpawnDirector.Formation)Random.Range(1, director.FormationCount);
 
-        int type = ChooseEnemyType(0);   // normal runner unless the wave needs a big one
         int spawned = director.SpawnGroup(point, type, formation, size);
         leftToSpawn -= spawned;
         if (type == bigEnemyType) bigSpawned += spawned;

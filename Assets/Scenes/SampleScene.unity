@@ -5117,7 +5117,7 @@ GameObject:
   - component: {fileID: 211030628}
   - component: {fileID: 211030630}
   - component: {fileID: 211030631}
-  m_Layer: 6
+  m_Layer: 0
   m_Name: Lava_Hazards
   m_TagString: Lava_Hazards
   m_Icon: {fileID: 0}
@@ -6583,6 +6583,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Buildable_Barriers (2)
       objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7001,6 +7005,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Buildable_Barriers (5)
       objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7161,6 +7169,10 @@ PrefabInstance:
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Name
       value: Buildable_Barriers (3)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y
@@ -7449,7 +7461,11 @@ Camera:
   far clip plane: 1000
   field of view: 34
   orthographic: 1
+<<<<<<< HEAD
+  orthographic size: 5.8984375
+=======
   orthographic size: 6.859375
+>>>>>>> 7793fd5c57d911ddf8e15a178562d83116cc744a
   m_Depth: -1
   m_CullingMask:
     serializedVersion: 2
@@ -7571,6 +7587,10 @@ PrefabInstance:
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Name
       value: Buildable_Barriers (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y
@@ -152641,6 +152661,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Buildable_Barriers (4)
       objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -153063,6 +153087,10 @@ PrefabInstance:
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Name
       value: Buildable_Barriers (7)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -153913,7 +153941,12 @@ MonoBehaviour:
     intermission: 8
   bigEnemyType: 1
   dartType: 2
+<<<<<<< HEAD
+  dartChance: 0.4
+  dartMaxGroup: 2
+=======
   dartChance: 0.2
+>>>>>>> 7793fd5c57d911ddf8e15a178562d83116cc744a
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
@@ -154372,6 +154405,10 @@ PrefabInstance:
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Name
       value: Buildable_Barriers (6)
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.x
@@ -155860,6 +155897,10 @@ PrefabInstance:
     - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Name
       value: Buildable_Barriers
+      objectReference: {fileID: 0}
+    - target: {fileID: 5914681849973842426, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: m_Layer
+      value: 7
       objectReference: {fileID: 0}
     - target: {fileID: 6196168063440490187, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_Size.y

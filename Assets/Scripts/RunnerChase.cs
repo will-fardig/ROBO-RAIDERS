@@ -19,7 +19,6 @@ public class RunnerChase : MonoBehaviour, IWaveScalable
     [SerializeField] private int barrierDamage = 20;
     [SerializeField] private float barrierAttackInterval = 0.8f;
 
-    private Buildable_Barrier currentBarrier;
     private float nextBarrierAttackTime = 0f;
 
     [Header("Sprite")]
@@ -57,25 +56,6 @@ public class RunnerChase : MonoBehaviour, IWaveScalable
     {
         if (health != null && health.IsStunned) return;   // EnemyHealth is sliding us back
         if (player == null) return;
-
-        // Stop and attack an intact barrier in front of us before crossing
-        if (currentBarrier != null && currentBarrier.IsIntact)
-        {
-            rb.linearVelocity = Vector2.MoveTowards(rb.linearVelocity, Vector2.zero, acceleration * Time.fixedDeltaTime);
-
-            Vector2 toBarrier = (Vector2)currentBarrier.transform.position - Center;
-            if (toBarrier.x > 0.1f)
-                sr.flipX = !spriteFacesRight;
-            else if (toBarrier.x < -0.1f)
-                sr.flipX = spriteFacesRight;
-
-            if (Time.time >= nextBarrierAttackTime)
-            {
-                currentBarrier.TakeBarrierDamage(barrierDamage);
-                nextBarrierAttackTime = Time.time + barrierAttackInterval;
-            }
-            return;
-        }
 
         Vector2 targetVelocity = Vector2.zero;
 
@@ -115,28 +95,18 @@ public class RunnerChase : MonoBehaviour, IWaveScalable
         if (collision.gameObject.GetComponent<Spaceman>() != null)
             pauseTimer = pauseAfterHit;
 
-        Buildable_Barrier barrier = collision.collider.GetComponentInParent<Buildable_Barrier>();
-        if (barrier != null && collision.otherCollider != null && collision.collider != null)
-        {
-            Physics2D.IgnoreCollision(collision.otherCollider, collision.collider, true);
-        }
-    }
-    //DETECT BARRIER TO ATTACK
-    private void OnTriggerEnter2D(Collider2D other)
-    {
-        Buildable_Barrier barrier = other.GetComponentInParent<Buildable_Barrier>();
-        if (barrier != null)
-        {
-            currentBarrier = barrier;
-        }
     }
 
-    private void OnTriggerExit2D(Collider2D other)
+    // Pressed against an intact barrier: claw at it. Once it breaks, the barrier lets us through.
+    private void OnCollisionStay2D(Collision2D collision)
     {
-        Buildable_Barrier barrier = other.GetComponentInParent<Buildable_Barrier>();
-        if (barrier != null && barrier == currentBarrier)
+        Buildable_Barrier barrier = collision.collider.GetComponentInParent<Buildable_Barrier>();
+        if (barrier == null || !barrier.IsIntact) return;
+
+        if (Time.time >= nextBarrierAttackTime)
         {
-            currentBarrier = null;
+            barrier.TakeBarrierDamage(barrierDamage);
+            nextBarrierAttackTime = Time.time + barrierAttackInterval;
         }
     }
 
