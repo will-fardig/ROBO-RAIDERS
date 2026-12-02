@@ -3,6 +3,11 @@ using UnityEngine;
 
 public class Bullets_Script : MonoBehaviour
 {
+    [SerializeField] private SpriteRenderer spriteRenderer;//added 
+    [SerializeField] private Sprite baseSprite;
+    [SerializeField] private Sprite upgradedSprite;
+    [SerializeField] private Sprite crossraySprite; //for the crossray
+    [SerializeField] private Sprite upgraded_crossraySprite; //for the crossray
     [SerializeField] private float _speed = 8.0f;      // used only if the gun doesn't set one
     [SerializeField] private float _lifetime = 3.0f;
     [SerializeField] private LayerMask wallLayers;     // set to Walls
@@ -14,18 +19,48 @@ public class Bullets_Script : MonoBehaviour
     private int _pierceLeft = 0;                                  // extra enemies it can still pass through
     private readonly HashSet<EnemyHealth> _alreadyHit = new HashSet<EnemyHealth>();
 
+    private void Awake()
+    {
+        _rb = GetComponent<Rigidbody2D>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
+        if (_spaceman == null)
+            _spaceman = FindAnyObjectByType<Spaceman>();
+    }
+
     // Called by Spaceman.Shoot() right after the bullet is created
     public void Init(float speed, float damage, int pierce = 0)
     {
+        bool isUpgraded = _spaceman.wpn_prime_upgraded;
         _speed = speed;
         _damage = damage;
         _pierceLeft = Mathf.Max(0, pierce);
+
+        if (spriteRenderer != null && _spaceman != null)
+        {
+            Sprite chosenSprite = baseSprite;
+            bool isCrossray = _spaceman.prime_wpn_id == 7;
+
+            if (isCrossray && isUpgraded && upgraded_crossraySprite != null)
+                chosenSprite = upgraded_crossraySprite;
+            else if (isCrossray && crossraySprite != null)
+                chosenSprite = crossraySprite;
+            else if (!isCrossray && isUpgraded && upgradedSprite != null)
+                chosenSprite = upgradedSprite;
+
+            if (chosenSprite != null)
+                spriteRenderer.sprite = chosenSprite;
+        }
+
+
     }
 
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
         _spaceman = FindAnyObjectByType<Spaceman>();
+        if (spriteRenderer == null)
+            spriteRenderer = GetComponent<SpriteRenderer>();
         Destroy(gameObject, _lifetime); //destroy after a certain time
     }
 
