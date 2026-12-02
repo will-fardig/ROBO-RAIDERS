@@ -6540,8 +6540,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6966,8 +6970,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7135,8 +7143,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -7553,8 +7565,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -152630,8 +152646,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -153061,8 +153081,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -153892,7 +153916,7 @@ MonoBehaviour:
   columns: 8
   rows: 6
   edgePadding: 1
-  minDistFromPlayer: 5
+  minDistFromPlayer: 12
   maxEnemies: 40
   maxGroupSize: 8
   spacing: 0.8
@@ -153938,7 +153962,7 @@ MonoBehaviour:
   config: {fileID: 11400000, guid: f1b87fae7f84f45d984994e4a931ca20, type: 2}
   director: {fileID: 0}
   spawnAgent: {fileID: 1985421049}
-  firstIntermission: 3
+  firstIntermission: 5
   adoptSceneEnemiesAsWave1: 1
   enemiesHuntPlayer: 1
   maxWaveSeconds: 180
@@ -153961,8 +153985,8 @@ MonoBehaviour:
     intermission: 8
   bigEnemyType: 1
   dartType: 2
-  dartChance: 0.4
-  dartMaxGroup: 2
+  dartChance: 0.1
+  dartMaxGroup: 3
 --- !u!1 &1581490245
 GameObject:
   m_ObjectHideFlags: 0
@@ -154379,8 +154403,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
@@ -155875,8 +155903,12 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
+      propertyPath: scrapPerRepair
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 1543164524963050565, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: repairAmountPerTick
-      value: 100
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 4415551293089845856, guid: e39b171d942495143a92ffb729d93e90, type: 3}
       propertyPath: m_LocalPosition.x
