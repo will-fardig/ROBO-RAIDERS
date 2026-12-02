@@ -57,6 +57,8 @@ public class WaveManager : MonoBehaviour
     [Tooltip("Which entry in the Spawn Director's Enemy Prefabs list is the big enemy.")]
     [SerializeField] private int bigEnemyType = 1;
     private int bigQuota, bigSpawned, lastChosenType;
+    [SerializeField] private int dartType = 2;                        // NEW
+    [Range(0,1)] [SerializeField] private float dartChance = 0.2f;    // NEW
 
     private void Awake()
     {
@@ -189,6 +191,7 @@ public class WaveManager : MonoBehaviour
             if (bigLeft > 0 && Random.value < (float)bigLeft / Mathf.Max(1, leftToSpawn))
                 type = bigEnemyType;
         }
+        if (type == 0 && dartType < director.EnemyTypeCount && Random.value < dartChance) type = dartType;   
         lastChosenType = type;
         return type;
     }
